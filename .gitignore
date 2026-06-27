@@ -1,0 +1,53 @@
+# ==========================================================
+# SEGREDOS - NUNCA versionar
+# ==========================================================
+ChavePI.txt
+*.key
+.env
+.env.*
+
+# ==========================================================
+# Ambientes virtuais Python
+# ==========================================================
+.venv/
+venv/
+venv310/
+validation_data_chatbot.csv/venv310/
+env/
+ENV/
+
+# ==========================================================
+# Cache e artefatos do Python
+# ==========================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ==========================================================
+# Configuracoes de editor / IDE
+# ==========================================================
+.vscode/
+.idea/
+*.swp
+*~
+
+# ==========================================================
+# Sistema operacional
+# ==========================================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# ==========================================================
+# Cache de modelos do Hugging Face (fica no diretorio do usuario,
+# mas ignoramos caso apareca dentro do projeto)
+# ==========================================================
+.cache/

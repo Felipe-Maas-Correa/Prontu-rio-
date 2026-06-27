@@ -1,0 +1,747 @@
+CASO 1
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: um antibiótico através de uma perfuração pode dar-lhe uma erupção cutânea alguns dias depois
+Resposta historica: Sim, pode mesmo depois de terminar a receita de antibióticos.
+Tags: erupção cutânea, antibiótico
+Label: 1.0
+
+---
+
+CASO 2
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: pode testar positivo pela vacina contra o hepatite B
+Resposta historica: test positivo para que, se tiveram uma vacina contra o hepatite B, um exame sanguíneo subsequente indique que agora têm anticorpos contra o hepatite B presentes no sangue
+Tags: hepatite b
+Label: 1.0
+
+---
+
+CASO 3
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: quais são as restrições dietéticas para o glúten da doença celíaca
+Resposta historica: omitir o glúten da dieta é a chave para controlar a doença celíaca em pacientes com doença celíaca a eliminação estrita da dieta do glúten vai curar o intestino delgado ao longo do tempo semanas a meses é imperativo que a sua dieta permaneça livre de glúten qualquer glúten na sua dieta vai causar os danos ao seu intestino para reocorrer aprender a seguir uma dieta livre de glúten pode ser muito assustador mas com o tempo você vai ver que há muitas opções disponíveis
+Tags: doença celíaca
+Label: 1.0
+
+---
+
+CASO 4
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Posso transmitir verrugas genitais 17 anos depois de as ter removido?
+Resposta historica: O omeprazol prilosec pertence aos inibidores da bomba de prótons. Estes medicamentos funcionam de duas maneiras diferentes para diminuir a produção de ácido e surgir com problemas estomacais. Ambos os medicamentos podem ser encontrados por conta própria. A famotidina é normalmente tomada de 1 a 2 vezes por dia, enquanto a omeprazol é tomada uma vez por dia.
+Tags: Verrugas
+Label: -1.0
+
+---
+
+CASO 5
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: É a mesma vitamina D?
+Resposta historica: Olá, isso significa que você não tem hepatite B e que você é imune à hepatite B, então eu recomendo verificar a hepatite C, já que a altitude é alta também ter ultra-som da bexiga biliar boa sorte
+Tags: Vitamina D
+Label: -1.0
+
+---
+
+CASO 6
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Sou um veterano com deficiência em Medicare. Estou afetado pela Lei de Cuidados Acessíveis.
+Resposta historica: O risco de desenvolver epilepsia aumenta se você tem histórico familiar de epilepsia lesão na cabeça por exemplo, uma ferida penetrante ou fratura crânica com perda de consciência ou amnésia por mais de 24 horas o mais grave a lesão o maior o risco de acidente vascular cerebral ou condições que afetam os vasos sanguíneos do sistema vascular no cérebro tumor cerebral infecção cerebral como encefalite ou meningite levar problemas de envenenamento com o desenvolvimento do cérebro que ocorreram antes do nascimento abuso de substâncias convulsões de febre que duram muito tempo também conhecido como convulsões febrais Alzheimer é doença epilepsia pode mesmo que você não tenha quaisquer fatores de risco isso é especialmente verdade para muitas formas de epilepsia infantil webmd do ponto de vista médico esta informação não é destinada a substituir o conselho de um médico de referência de saúde desconsidere qualquer responsabilidade para as decisões que você tomar com base na saúde esta informação de saúde incorporada em todos os logos de saúde para todos os produtos de saúde são incorporados em saúde
+Tags: sem tags
+Label: -1.0
+
+---
+
+CASO 7
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: pode causar vermelhidão e secura da vagina
+Resposta historica: Esta é uma pergunta divertida e eu estou feliz que você perguntou em primeiro lugar deixe-me relaxar a sua mente em um ponto leite de soja não contém estrogênio os benefícios da soja no alívio dos sintomas da menopausa nas mulheres ainda é debatido mas isso não significa que contém estrogênio não na Ásia a soja é amplamente consumida por ambos os sexos e eu não acho que os homens asiáticos têm peitos de homem piores do que outros homens homens homens e mulheres ambos produzem estrogênio e testosterona como homens idade eles produzem menos testosterona que pode permitir estrogênio para desempenhar um papel mais dominante que pode levar a peitos de homem em mulheres envelhecimento reduz a produção de estrogênio que pode permitir que sua testosterona natural desempenhar um papel mais dominante e eles podem obter bigodes eu pergunto que é menos justo, mas para a sua pergunta leite de amêndoas não deve ter efeitos estrogênicos, então beber longe supondo que você não é alérgico a amêndoas pelo menos isso ajuda
+Tags: Antibióticos
+Label: -1.0
+
+---
+
+CASO 8
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Eu tive um derrame cerebral em 2012 e em 2016 não consigo dormir mais de 5 horas por dia.
+Resposta historica: Se você tem 40 anos e é geralmente saudável, tem cerca de 50 chances de desenvolver aterosclerose grave na sua vida. O risco aumenta à medida que envelhece. A maioria dos adultos com mais de 60 anos têm alguma aterosclerose, mas muitas vezes não têm sintomas notáveis. Há boas notícias de que as taxas de mortalidade por aterosclerose caíram em 25 desde 30 anos atrás.
+Tags: teve um AVC no cérebro
+Label: -1.0
+
+---
+
+CASO 9
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Tenho uma injecção de pneumonia. Posso ter uma infecção nos seios ou pneumonia a andar da minha neta de 6 anos e posso ser portadora de outras pessoas da minha idade?
+Resposta historica: Você sempre pode pegar uma doença de uma criança, mas a maioria delas são virais como o resfriado. A sua vacina contra a pneumonia apenas protege-o de certos tipos de pneumonia bacteriana.
+Tags: pneumonia, infecção sinusal, caminhada
+Label: 1.0
+
+---
+
+CASO 10
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: ekg diz que houve desvio moderado do eixo direito ritmo sinusal normal com aritmia sinusal marcada
+Resposta historica: A razão pela qual você pode sentir-se estressado é provavelmente porque você não está mais feliz consigo mesmo desenvolver uma imagem saudável e segura é importante para alcançar a auto-realização que você precisa você pode visitar uma clínica clara para mimar a sua pele e reviver o seu espírito
+Tags: desvio moderado do eixo direito, ritmo sinusal normal com aritmia sinusal marcada
+Label: -1.0
+
+---
+
+CASO 11
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: O meu bebê comeu-a em cocó o meu bebê comeu cocó 4 dias depois ela está doente vomitando tosse e febre alta durante 4 dias seguidos eu levei-a ao médico e eles disseram que ela está bem apenas um resfriado normal eu disse-lhes o que aconteceu e eles apenas disseram que ela deve estar bem mas se ela ainda tem febre na próxima semana voltar o que devo fazer e são seus sintomas relacionados a ela comer a sua cocó
+Resposta historica: Olá, uma das nossas fez isso, ela tem agora 47 anos e uma mãe nunca costurou para afetá-la como dizem um pouco de sujeira nunca machucar ninguém ajuda a construir resistência a germes boa sorte
+Tags: bebê, tosse, febre, resfriado, resfriado
+Label: 1.0
+
+---
+
+CASO 12
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Como tratar o leiomiosarcoma e o câncer rectal ao mesmo tempo
+Resposta historica: É tudo sobre o tumor metástase tumor pode migrar de um lugar para outro também há uma predisposição genética eu realmente lamento por isso
+Tags: leiomiosarcoma e câncer rectal
+Label: 1.0
+
+---
+
+CASO 13
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Eu fumei cigarros por um mês em média cerca de três por dia apenas me perguntando se alguma coisa irreversível foi feita eu deixei de fumar desde então eu comecei a fumar por um mês depois de um período de depressão há alguns meses 2 3 cigarros a maioria dos dias com um par mais em dias ruins eu estimaria que eu provavelmente tinha 4 pacotes no total durante o período eu fui frio peru como eu comecei a recuperar minha vida e odiou a sensação de mal deles eu faço exercício regularmente e comer saudável e eu ainda sou jovem eu só gostaria de limpar a minha cabeça e ouvir que eu não fiz danos permanentes aos meus pulmões eu sei que leva um pouco para se recuperar espero para 100
+Resposta historica: Os sinais e sintomas das doenças relacionadas ao tabaco muitas vezes dependem das doenças específicas que causam existem muitos outros sintomas de doenças relacionadas ao tabaco e estes listados aqui são simplesmente exemplos falta de ar pode ser um sinal de enfisema ou doença cardíaca dor no peito pode ser um sinal de angina pectoris causada por um fluxo sanguíneo insuficiente para o coração ou um ataque cardíaco dificuldade de deglutição ou rugidez persistente pode ser um sinal de câncer na boca ou laringe urinamento sem dor no sangue pode ser um sinal de câncer de bexiga a presença de qualquer um dos seguintes sintomas comuns associados ao uso do tabaco deve levar a uma visita ao médico ou hospital é o departamento de emergência dor no peito de tosse persistente tosse de sangue frequente tosse e infecções respiratórias superiores tosse persistente dificuldade ou dor na capacidade de não permitir mudança no exercício de uma fraqueza súbita de um lado do rosto ou dificuldade em andar ou perda de peso na urina quando a dor abdominal desaparece quando a dor abdominal é persistente no rosto
+Tags: cabeça, pulmão, resfriado, exercício, alimentação saudável
+Label: 1.0
+
+---
+
+CASO 14
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Eu tenho dor de cabeça persistente e sinto que tenho febre de baixo grau ajuda hola então eu sou uma dor de cabeça todos os dias não é muito ruim embora seja completamente suportável, mas um pouco distraente e eu tenho notado que eu tenho febre de baixo grau a maior parte do tempo ou a maioria todos os dias, mas assim como a dor de cabeça é suportável eu não posso simplesmente apertar os ombros este sentimento fora isso tem ocorrido há dois ou três meses agora eu espero ir ao médico em alguns dias e fazer-me verificar
+Resposta historica: Durante muitos anos eu sofri de terríveis dores de cabeça só quando dormi foi embora descobri que há uma escassez de progesterona no meu corpo depois de começar o tratamento desaparece talvez você possa começar a testar todos os seus hormônios
+Tags: Dor de cabeça, febre
+Label: 1.0
+
+---
+
+CASO 15
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: dor anel do dedo para o meio do braço antes do cotovelo por 45 dias começou depois que eu peguei para parar de cair pior na elevação não é mau3 em 10 antes era mais doloroso mas agora não dói tanto a menos que eu escrever ou escrever eu mal usei minha mão direita para qualquer coisa para o último mês outra a dor aumenta começa a doer em um ponto cerca de cinco dedos do meu pulso, mas a dor desaparece completamente se eu pressionar sobre ele também dói na área abaixo do meio para pinkie eu tenho uma radiografia feito já então nada lá shd eu tenho um MRI se assim só para a pulso ou antebraço também ou shd anti-inflamatórios ser suficiente obrigado
+Resposta historica: seu primeiro e mais importante passo é obter um diagnóstico preciso que se baseia nos resultados do exame você pode precisar ver um ortopedista para um exame de nível superior se o ortopedista acha que você precisaria de estudos de imagem então que seja, mas agora mesmo obter um MRI pode ser prematuro anti-inflamatórios medicamentos podem definitivamente ajudar, mas novamente ter um diagnóstico definitivo é crítico por isso obter uma referência para um especialista
+Tags: Dor, dedo anel, dedo, braço, cotovelo
+Label: 1.0
+
+---
+
+CASO 16
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Onde posso procurar ajuda para transtorno bipolar
+Resposta historica: Pode ser qualquer outra coisa que não seja herpes. Comece a tomar antibióticos imediatamente. Aplique cremes locais.
+Tags: Transtorno bipolar
+Label: -1.0
+
+---
+
+CASO 17
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: o prozac causa ganho de peso o que é zoloft
+Resposta historica: Isto pode ser uma dor de cabeça crônica diária que é causada principalmente por lesões nos músculos do pescoço ou cansaço... ou um problema nas vértebras cervicais isso pode ser acompanhado de tontura, visão confusa Eu recomendo fazer pacotes quentes nos músculos do pescoço por alguns dias e descansar um pouco... se não desaparecer então podemos começar a fazer MRI ou CT cerebral...
+Tags: ganho de peso
+Label: -1.0
+
+---
+
+CASO 18
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Qual é o ingrediente do inibuprofeno? Eu tomo um ibuprofeno de 600 mg apenas quando necessário para a dor nos nervos. A minha pergunta é, quais são os ingredientes deste medicamento. Eu tenho uma receita legal para ele.
+Resposta historica: O ibuprofeno é o único ingrediente um comprimido de 200 mg de ibuprofeno está disponível sem receita médica, mas um comprimido de 600 mg ou 800 mg requer receita médica.
+Tags: ibuprofeno, nervo, dor
+Label: 1.0
+
+---
+
+CASO 19
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Por que estou ouvindo o meu batimento cardíaco na minha orelha direita recentemente comecei a ouvir o meu batimento cardíaco na minha orelha direita isso veio de repente eu sou uma mulher de 66 anos sem problemas de saúde específicos o que poderia ser a causa disto qualquer coisa para se preocupar
+Resposta historica: Os sintomas podem ser devido ao efeito das pílulas hormonais que você está tomando, o que pode danificar a mucosa intestinal até certo ponto deve consultar um gastroenterologista e fazer uma tomografia abdominal.
+Tags: ouvidos
+Label: -1.0
+
+---
+
+CASO 20
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: O que pesa mais músculo ou gordura eu só me pergunto sobre o ganho de peso devido ao crescimento muscular minha esposa tem trabalhado por algum tempo com pesos e treinamento cardio mas ela está descobrindo que seu peso tem sido flutuante e às vezes ganha peso um pouco
+Resposta historica: uma libra de gordura e uma libra de músculo pesam o mesmo a diferença é que uma libra de músculo é mais densa e, portanto, ocupa muito menos área de superfície do que a gordura se você fosse olhar para cinco libras de músculo e cinco libras de gordura a gordura tomaria muito mais volume é possível para você perder gordura e ganhar músculo sem uma mudança no peso corporal porque você está construindo músculo através do exercício às vezes a sua porcentagem de gordura corporal pode ser um indicador melhor do que o número na escala e você pode obter isso testado por um profissional médico peso pode flutuar ligeiramente com base em vários fatores aqui estão alguns links que você pode achar útil para compartilhar com sua esposa webmd fitness & exercício guia você pode ganhar peso muscular & perder gordura ao mesmo tempo fitness & exercício com comunidade rica weil cde porque você ganha de volta comunidade com o pessoal da dieta da webmd
+Tags: músculo, peso, ganho de peso
+Label: 1.0
+
+---
+
+CASO 21
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: O meu pai tem um problema cardíaco e ele está acima do peso que exercícios você sugeriria para ele perder peso
+Resposta historica: Por favor, sejam respeitosos com este importante site de informação médica da WebMD, não publicando publicidade para os seus produtos. Sua publicação ocupa um espaço valioso para os membros que procuram respostas para as suas perguntas específicas.
+Tags: heart, weight, exercise
+Label: -1.0
+
+---
+
+CASO 22
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Estou na pós-menopausa posso ainda engravidar tenho 53 anos e não tive período desde maio de 2011
+Resposta historica: A melhor hora do dia para tomar Celexa é a hora do dia que é mais provável que você se lembre de tomá-lo além de que não há uma hora especial do dia que é melhor também pode ser tomado com ou sem comida, então encontre a hora que é melhor para você e tome-o na mesma hora todos os dias
+Tags: period, pregnancy, post-menopause
+Label: -1.0
+
+---
+
+CASO 23
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Fui detectado com o HBSag positivo. O que devo fazer agora?
+Resposta historica: Olá, isso significa que você não tem hepatite B e que você é imune à hepatite B, então eu recomendo verificar a hepatite C, já que a altitude é alta também ter ultra-som da bexiga biliar boa sorte
+Tags: hbsag positive
+Label: 1.0
+
+---
+
+CASO 24
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: A análise não vai especialmente para os suplementos de saúde de marca que foram usados pelo estudo real é os participantes, no entanto, eles agruparam 30 diferentes tipos de pó, bem como cápsulas
+Resposta historica: Por favor, sejam respeitosos com este importante site de informação médica da WebMD, não publicando publicidade para os seus produtos. Sua publicação ocupa um espaço valioso para os membros que procuram respostas para as suas perguntas específicas.
+Tags: sem tags
+Label: 1.0
+
+---
+
+CASO 25
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Como são tratados os tumores cerebrais
+Resposta historica: Olá, uma das nossas fez isso, ela tem agora 47 anos e uma mãe nunca costurou para afetá-la como dizem um pouco de sujeira nunca machucar ninguém ajuda a construir resistência a germes boa sorte
+Tags: brain tumor
+Label: -1.0
+
+---
+
+CASO 26
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: O que devo fazer para a minha sensação de tontura
+Resposta historica: Sinovite e danos na cartilagem parecem ter ocorrido doenças raras como a osteocondrite também devem ser consideradas radiografias e uma tomografia computadorizada ajudará a ver quaisquer lesões ósseas Aspiração sinovial e exame químico ajudarão a procurar quaisquer sinais de sinovite
+Tags: blood pressure monitor
+Label: -1.0
+
+---
+
+CASO 27
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: O que devo fazer se suspeito de uma overdose de alprazolam intensol
+Resposta historica: Se houver suspeita de overdose contate imediatamente um centro de controle de veneno ou sala de emergência os residentes dos EUA podem ligar para a linha de contacto nacional dos EUA em 1 800 222 1222 os residentes do Canadá podem ligar para um centro de controle de veneno provincial
+Tags: drug overdose
+Label: 1.0
+
+---
+
+CASO 28
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: O que posso fazer com os círculos escuros debaixo dos meus olhos
+Resposta historica: Olá, uma das nossas fez isso, ela tem agora 47 anos e uma mãe nunca costurou para afetá-la como dizem um pouco de sujeira nunca machucar ninguém ajuda a construir resistência a germes boa sorte
+Tags: eyes, skin
+Label: -1.0
+
+---
+
+CASO 29
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: As crianças de 2 anos podem contrair sarampo após receber uma vacina de 1 mmr aos 12 meses de idade a minha filha de 2 anos de idade tem erupção cutânea e febre a erupção parece muito semelhante ao sarampo
+Resposta historica: uma libra de gordura e uma libra de músculo pesam o mesmo a diferença é que uma libra de músculo é mais densa e, portanto, ocupa muito menos área de superfície do que a gordura se você fosse olhar para cinco libras de músculo e cinco libras de gordura a gordura tomaria muito mais volume é possível para você perder gordura e ganhar músculo sem uma mudança no peso corporal porque você está construindo músculo através do exercício às vezes a sua porcentagem de gordura corporal pode ser um indicador melhor do que o número na escala e você pode obter isso testado por um profissional médico peso pode flutuar ligeiramente com base em vários fatores aqui estão alguns links que você pode achar útil para compartilhar com sua esposa webmd fitness & exercício guia você pode ganhar peso muscular & perder gordura ao mesmo tempo fitness & exercício com comunidade rica weil cde porque você ganha de volta comunidade com o pessoal da dieta da webmd
+Tags: measles, rash, fever
+Label: -1.0
+
+---
+
+CASO 30
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: cognimax iq cognimax iq é geralmente uma terapia de go genuína que pode gerar em conjunto com facilita o foco total apropriado em conjunto com a manutenção segura que pode ser filtrado especialmente significa que você pode mesa de sala de jantar este impacto específico relacionado com o envelhecimento com o cérebro são características este tipo de ajuda a decidir depois de, a fim de
+Resposta historica: Por favor, sejam respeitosos com este importante site de informação médica da WebMD, não publicando publicidade para os seus produtos. Sua publicação ocupa um espaço valioso para os membros que procuram respostas para as suas perguntas específicas.
+Tags: aging, brain
+Label: 1.0
+
+---
+
+CASO 31
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: O que causa os acidentes de barbear e o que faço a respeito deles
+Resposta historica: Se você tem 40 anos e é geralmente saudável, tem cerca de 50 chances de desenvolver aterosclerose grave na sua vida. O risco aumenta à medida que envelhece. A maioria dos adultos com mais de 60 anos têm alguma aterosclerose, mas muitas vezes não têm sintomas notáveis. Há boas notícias de que as taxas de mortalidade por aterosclerose caíram em 25 desde 30 anos atrás.
+Tags: sem tags
+Label: -1.0
+
+---
+
+CASO 32
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: A minha mãe de 65 anos foi levada recentemente para a sala de emergência e testada positiva para metanfetamina ela está a tomar vários medicamentos prescritos ela toma ferro zofran zantac metformina lasix sintróide diamox inderal actigal prilosec potássio lexapro e ultram ela não usa drogas e não temos idéia de por que ela testou positivo para metanfetamina e opiáceos
+Resposta historica: a poeira pode ser contaminada com bactérias staph nas superfícies especialmente em um hospital não é muito provável que a poeira seja encontrada em uma sala de cirurgia a desinfecção da superfície é muito importante, é claro, para evitar a propagação de qualquer patógeno
+Tags: drug test, drug, emergency room, iron, potassium
+Label: -1.0
+
+---
+
+CASO 33
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Ouvi dizer que o leite de soja contém estrogênio e causa mamas de homens. Se consumido por homens, o leite de amêndoas tem o mesmo problema.
+Resposta historica: Esta é uma pergunta divertida e eu estou feliz que você perguntou em primeiro lugar deixe-me relaxar a sua mente em um ponto leite de soja não contém estrogênio os benefícios da soja no alívio dos sintomas da menopausa nas mulheres ainda é debatido mas isso não significa que contém estrogênio não na Ásia a soja é amplamente consumida por ambos os sexos e eu não acho que os homens asiáticos têm peitos de homem piores do que outros homens homens homens e mulheres ambos produzem estrogênio e testosterona como homens idade eles produzem menos testosterona que pode permitir estrogênio para desempenhar um papel mais dominante que pode levar a peitos de homem em mulheres envelhecimento reduz a produção de estrogênio que pode permitir que sua testosterona natural desempenhar um papel mais dominante e eles podem obter bigodes eu pergunto que é menos justo, mas para a sua pergunta leite de amêndoas não deve ter efeitos estrogênicos, então beber longe supondo que você não é alérgico a amêndoas pelo menos isso ajuda
+Tags: estrogen, almond, milk, soy milk
+Label: 1.0
+
+---
+
+CASO 34
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Como posso evitar ou prevenir uma overdose de insulina
+Resposta historica: Olá, isso significa que você não tem hepatite B e que você é imune à hepatite B, então eu recomendo verificar a hepatite C, já que a altitude é alta também ter ultra-som da bexiga biliar boa sorte
+Tags: drug overdose, insulin
+Label: -1.0
+
+---
+
+CASO 35
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: A minha mãe está a sofrer uma dor de cabeça na parte de trás da cabeça.
+Resposta historica: Isto pode ser uma dor de cabeça crônica diária que é causada principalmente por lesões nos músculos do pescoço ou cansaço... ou um problema nas vértebras cervicais isso pode ser acompanhado de tontura, visão confusa Eu recomendo fazer pacotes quentes nos músculos do pescoço por alguns dias e descansar um pouco... se não desaparecer então podemos começar a fazer MRI ou CT cerebral...
+Tags: uffering a head pain in the back
+Label: 1.0
+
+---
+
+CASO 36
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Foi-me dito para fazer sexo com a minha mulher para limpar o útero ela reclamou que não fizemos sexo e que eu não queria mais filhos para o médico ela tem um problema com o útero e a única solução é a cirurgia ou limpar o útero fazendo sexo isso é o que o médico me disse o médico também me disse que ela tinha os estágios iniciais do câncer de útero e que eu tenho que fazer sexo com ela para que não se espalhe por todo o corpo
+Resposta historica: A razão pela qual você pode sentir-se estressado é provavelmente porque você não está mais feliz consigo mesmo desenvolver uma imagem saudável e segura é importante para alcançar a auto-realização que você precisa você pode visitar uma clínica clara para mimar a sua pele e reviver o seu espírito
+Tags: sem tags
+Label: -1.0
+
+---
+
+CASO 37
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Tenho estrias nos quadris e coxas do ganho e perda de peso como posso me livrar destes lasers vão ajudar
+Resposta historica: test positivo para que, se tiveram uma vacina contra o hepatite B, um exame sanguíneo subsequente indique que agora têm anticorpos contra o hepatite B presentes no sangue
+Tags: thigh, stretch mark, diet
+Label: -1.0
+
+---
+
+CASO 38
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Eu preciso de ajuda com diagnósticos eu tenho estado doente por 4 meses mais meus sintomas têm sido diversos o médico que eu vi até agora me diagnosticou com fadiga crônica no entanto, a fadiga não é o meu sintoma dominante há quatro meses eu tive uma grande noite fora e teve um ataque de pânico dois dias depois que eu senti como meu fígado estava ficando maior e eu não podia respirar depois disso eu tive uma febre fadiga glândulas inguinais inchadas e sentimentos de ondas indo por todo o meu corpo esta fase durou cerca de duas semanas foi para médicos muitas vezes que não sabiam o que era uma idéia era talvez ebv agora eu ainda tenho fadiga em recaídas às vezes muito borrada visão muitas das vezes acidentes ocasionais incluindo ansiedade se eu não tenho sido saudável meus músculos torcer ou pulsar e todos os meus tornozelos estão indo para cima e para baixo todo o tempo particularmente no meu lado direito glândulas inguinais em torno de braços e ouvidos eu tenho desenvolvido uma ideia que às vezes as minhas glândulas inguinais às vezes vão muito mal às vezes eu me sinto muito bem
+Resposta historica: é contagioso o herpes zoster
+Tags: endocrine disorders, anxiety, liver health, disorders and conditions, chronic fatigue syndrome
+Label: -1.0
+
+---
+
+CASO 39
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Para o ano tributário de 2013 eu provavelmente farei cerca de 10 000 eu provavelmente farei cerca de 21 000 em 2014 se eu ficar saudável eu me qualifico para o Medicaid em 2014
+Resposta historica: Por favor, sejam respeitosos com este importante site de informação médica da WebMD, não publicando publicidade para os seus produtos. Sua publicação ocupa um espaço valioso para os membros que procuram respostas para as suas perguntas específicas.
+Tags: sem tags
+Label: -1.0
+
+---
+
+CASO 40
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Como é que você pode remover um preservativo que pode estar preso dentro de suas nádegas eu não tenho 100 certeza se ele ainda está dentro de mim como eu tinha ido para a casa de banho e não foi capaz de ver se ele saiu por favor ajuda poderia eu ainda sentir o que seria sentir como vai sair por si mesmo quanto tempo isso levaria im assustado
+Resposta historica: Eu entendo por que você se sentiria assustada mulheres enfrentam sentimentos semelhantes sobre a retenção de tampões então você definitivamente não está sozinho se você está muito preocupado que o preservativo ainda está dentro de você sua melhor aposta é procurar atenção médica deixe-me assegurar que qualquer profissional de saúde vale a pena seu sal vai tratar o seu problema com dignidade e preocupação você não precisa se sentir muito envergonhado sobre isso se uma pessoa saudável de outra forma estavam constipada e retendo fezes no recto a resposta óbvia seria usar um laxante baseado em líquido como citrato de magnésio ou polietileno glicol marca nome miralax no entanto, com qualquer condição médica comprometida sistema imunológico ou desidratação não deve usar essas preparações imediatamente sem supervisão médica se você experimentar um inchaço abdominal ou remover a febre eu senti-me por favor procurar atenção médica boa sorte se você está fazendo isso dentro de um dos meus dedos e ter um uso de fezes no recto a resposta óbvia seria usar um laxante como o citrato de magnésio ou o glicol marca miralax eu sei que aconteceu e eu sei que eu não estava tentando removê-lo quando eu tinha um bom momento eu estava pensando e eu não estava pensando e eu mesmo coisa aconteceu e eu sei que eu estava pensando e eu não estava pensando que eu estava fazendo isso quando eu tinha um bom momento eu estava pensando e eu estava pensando em removê-lo quando eu estava pensando que eu estava fazendo o meu parceiro
+Tags: buttocks, fear, vision, condom
+Label: 1.0
+
+---
+
+CASO 41
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: O que devo fazer se suspeito de uma overdose de xanax
+Resposta historica: Se houver suspeita de overdose contate imediatamente um centro de controle de veneno ou sala de emergência os residentes dos EUA podem ligar para a linha de contacto nacional dos EUA em 1 800 222 1222 os residentes do Canadá podem ligar para um centro de controle de veneno provincial
+Tags: drug overdose
+Label: 1.0
+
+---
+
+CASO 42
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: O que poderia acontecer se eu deixar esfregar álcool no meu dedo eu peguei um pouco de álcool esfregar em uma toalha de papel e envolveu o meu dedo nele esperando apenas deixá-lo um momento em vez disso eu adormeci quando eu acordei minha mão sentiu-se apertada então eu supunha que o álcool tinha secado minha pele fora me lembra de como um cérebro seria imagem os dedos de ameixa, mas não vai embora e a pele é dura eu estava apenas dormindo por 3 horas, mas estou preocupado o que posso fazer para ajudar eu tenho colocado óleo de bebê e loções em minha mão desde que eu acordei, mas não parece estar ajudando muito
+Resposta historica: Por favor, sejam respeitosos com este importante site de informação médica da WebMD, não publicando publicidade para os seus produtos. Sua publicação ocupa um espaço valioso para os membros que procuram respostas para as suas perguntas específicas.
+Tags: finger, hand, tightness, skin, brain
+Label: -1.0
+
+---
+
+CASO 43
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Tenho problemas de estômago desde julho sem alívio. Agora tenho febre e diarreia.
+Resposta historica: Os sintomas podem ser devido ao efeito das pílulas hormonais que você está tomando, o que pode danificar a mucosa intestinal até certo ponto deve consultar um gastroenterologista e fazer uma tomografia abdominal.
+Tags: i have stomach issues fever diarrhea
+Label: 1.0
+
+---
+
+CASO 44
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: quais são os sintomas e sinais do herpes genital
+Resposta historica: Os sintomas podem ser devido ao efeito das pílulas hormonais que você está tomando, o que pode danificar a mucosa intestinal até certo ponto deve consultar um gastroenterologista e fazer uma tomografia abdominal.
+Tags: genital herpes
+Label: -1.0
+
+---
+
+CASO 45
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Notei uma coceira no couro cabeludo. Estou agora a rasgar incontrolavelmente.
+Resposta historica: Esta é uma pergunta divertida e eu estou feliz que você perguntou em primeiro lugar deixe-me relaxar a sua mente em um ponto leite de soja não contém estrogênio os benefícios da soja no alívio dos sintomas da menopausa nas mulheres ainda é debatido mas isso não significa que contém estrogênio não na Ásia a soja é amplamente consumida por ambos os sexos e eu não acho que os homens asiáticos têm peitos de homem piores do que outros homens homens homens e mulheres ambos produzem estrogênio e testosterona como homens idade eles produzem menos testosterona que pode permitir estrogênio para desempenhar um papel mais dominante que pode levar a peitos de homem em mulheres envelhecimento reduz a produção de estrogênio que pode permitir que sua testosterona natural desempenhar um papel mais dominante e eles podem obter bigodes eu pergunto que é menos justo, mas para a sua pergunta leite de amêndoas não deve ter efeitos estrogênicos, então beber longe supondo que você não é alérgico a amêndoas pelo menos isso ajuda
+Tags: i noticed an itch on my scalp
+Label: -1.0
+
+---
+
+CASO 46
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: É perigoso para o meu neto ser exposto à herpes zoster?
+Resposta historica: É perigoso para o meu neto ser exposto à herpes zoster?
+Tags: shingles, infant
+Label: 1.0
+
+---
+
+CASO 47
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Após 3 operações de hérnia, uma bolha de tamanho médio formou-se cerca de 4 cm abaixo dos pontos
+Resposta historica: Olá, está bem, então a sua observação, mas você perdeu o seu período ainda é melhor se você testar apenas se você perde um período ou melhor ainda ter um feito pelo seu médico melhor maneira boa sorte
+Tags: hernia opertation, medium sized bubble formed
+Label: -1.0
+
+---
+
+CASO 48
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Senti-me como um choque elétrico que tornou-se agudo no meu peito esquerdo
+Resposta historica: É perigoso para o meu neto ser exposto à herpes zoster?
+Tags: electric shock like feeling heart
+Label: -1.0
+
+---
+
+CASO 49
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Tinha um alfinete inserido por um braço partido em 1974 poderia causar dor e fraqueza depois de todos esses anos
+Resposta historica: Olá, isso significa que você não tem hepatite B e que você é imune à hepatite B, então eu recomendo verificar a hepatite C, já que a altitude é alta também ter ultra-som da bexiga biliar boa sorte
+Tags: pain, weakness, broken arm
+Label: -1.0
+
+---
+
+CASO 50
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Eu tive tendinite do ombro de fazer muita pintura e remodelação e eu teria ouvido do médico ortopédico que eu deveria ficar longe de pressas militares se isso fosse o caso acho que eu deveria ficar longe do lat exercício de puxão muito correto
+Resposta historica: É estranho que o seu médico não possa dizer por que você está sangrando neste ponto você deve provavelmente obter uma colonoscopia se você tem seguro pode até ser grátis se eles lhe deram um creme eles provavelmente pensaram que era uma hemorróide também pode ser uma fissura anal mais para dentro ou pode ser um pólipo também pode ser diverticulosis ou diverticulitis que é o que acontece quando o seu intestino grosso desenvolve pequenas bolsas no lado e às vezes eles sangram meu pai quase sangrou até a morte quando um desses deixar ir mas felizmente eles também são muito tratáveis ele está bem, pelo caminho uma colonoscopia vai ser capaz de dizer-lhe muito mais eles não fazem você passar por isso enquanto está completamente acordado, então não é nem mesmo que desconfortável
+Tags: tendonitis, shoulder, pain, exercise, running
+Label: -1.0
+
+---
+
+CASO 51
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Que tipo de medicamentos à base de plantas frutas e vitaminas devo tomar para prevenir a dor na minha pedra biliar
+Resposta historica: Olá bem você está no caminho certo com os hormônios consulte o seu médico e faça um exame de sangue para os seus hormônios o seu médico deve ser capaz de ajustar o seu hormônio para o que eles devem ser após o seu teste e com sorte ele deve fazê-los certo para você espero que isso te ajude boa sorte
+Tags: fruit, vitamin, pain, gallstone
+Label: -1.0
+
+---
+
+CASO 52
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Estou agora a sofrer de uma dor muito grande nas minhas mãos e pés. As minhas mãos sentem-se como se estivessem em chamas o tempo todo.
+Resposta historica: A melhor hora do dia para tomar Celexa é a hora do dia que é mais provável que você se lembre de tomá-lo além de que não há uma hora especial do dia que é melhor também pode ser tomado com ou sem comida, então encontre a hora que é melhor para você e tome-o na mesma hora todos os dias
+Tags: 100% deaf in my right ear hypothyroidism pain in hands and feet
+Label: -1.0
+
+---
+
+CASO 53
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: Estou experimentando mudanças de humor estresse inquietação cansaço sadnes e falta de motivação o que estava acontecendo homem de 20 anos estava triste e cansado todo o inverno talvez desordem afetiva sazonal mas quando chegou a primavera comecei a sentir mais estresse inquietação e terríveis mudanças de humor ficar extremamente triste de repente uma ou duas vezes por dia
+Resposta historica: A razão pela qual você pode sentir-se estressado é provavelmente porque você não está mais feliz consigo mesmo desenvolver uma imagem saudável e segura é importante para alcançar a auto-realização que você precisa você pode visitar uma clínica clara para mimar a sua pele e reviver o seu espírito
+Tags: stress, mood swing, restlessness, sadness, drowsiness
+Label: 1.0
+
+---
+
+CASO 54
+Fonte: train_data_chatbot_pt.csv
+Pergunta/Sintomas: é contagioso o herpes zoster
+Resposta historica: é contagioso o herpes zoster
+Tags: shingles
+Label: 1.0
+
+---
+
+CASO 55
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Tenho uma infecção por leveduras?
+Resposta historica: Olá, esta pode ser uma infecção fúngica vaginal que é silenciosa comum mesmo em mulheres que não são sexualmente ativas, isso pode ocorrer devido à má higiene vaginal, inserir pessários vaginais antifúngicos por 3 dias dentro da vagina e tomar comprimidos anti-histamínicos por via oral manter uma boa higiene vaginal.
+Tags: infecção por leveduras
+Label: 1.0
+
+---
+
+CASO 56
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: a sua área superior do pulmão dói muito com efusão plural por 3 dias agora a minha espinha média onde os meus pulmões estão feridos algo terrível quando eu tento me mover se está rolando na cama ou de pé de uma cadeira eu tenho uma tosse quando eu me deito então eu uso o meu inalador de atma e xarope de tosse para tentar aliviar a tosse para que eu possa dormir eu tenho tomado ibuprofeno para a dor pulmonar mas não ajuda hoje eu tenho uma mancha gelada quente no meio da minha espinha não posso dizer que ajuda, mas não piora as coisas
+Resposta historica: Se você tem uma verdadeira alergia aos medicamentos sulfados, então o Lasix pode não ser para você contém um produto sulfado se tiver dificuldade em respirar ou suas vias aéreas sentirem que estão se fechando ou uma erupção cutânea se desenvolveu especificamente no tronco do corpo, então você deve parar de tomar este medicamento imediatamente e consultar o seu farmacêutico e médico é importante diferenciar entre alergias a medicamentos e efeitos colaterais se tiver experimentado efeitos colaterais intoleráveis a medicamentos que contêm produtos sulfados que não significam que você é alérgico trabalhe com o farmacêutico e médico local para reevaluar esta situação e para ter certeza de que você está tomando o medicamento adequado para você
+Tags: asma, ibuprofeno, pulmão, tosse, inalador
+Label: -1.0
+
+---
+
+CASO 57
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Tirado de Paxil turco frio agora em Celexa tendo zaps cerebrais é este do Paxil ou Celexa ficar dzzy não parecem ter os zaps e tonturas agora tll depois de eu tomar o Celexa na manhã tempo insônia e luz dirigida apenas não sei se o Celexa está causando uma reação alérgica ou se é o Paxil eu estava em um ano não posso dizer desde que eu estava em um e colocar um outro durante a noite você pode ajudar e devo continuar tomando o Celexa se ele está fazendo isso
+Resposta historica: Se houver suspeita de overdose contate imediatamente um centro de controle de veneno ou sala de emergência os residentes dos EUA podem ligar para a linha de contacto nacional dos EUA em 1 800 222 1222 os residentes do Canadá podem ligar para um centro de controle de veneno provincial
+Tags: cérebro, tontura, tontura, resfriado, reação alérgica
+Label: -1.0
+
+---
+
+CASO 58
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Preciso de comprar um seguro de saúde assim que puder. O que faço? Onde vou?
+Resposta historica: Vai para o Departamento de Saúde e liga para o meu marido . 407 222 9396 Michael .
+Tags: sem tags
+Label: 1.0
+
+---
+
+CASO 59
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: o que acontece se uma mulher grávida tiver herpes genital
+Resposta historica: Desculpa a dor, entendo os teus sentimentos nesta idade não é recomendável tentar cirurgias, pois não é garantido que o paciente possa tolerar vitalmente... também ter muitos gânglios linfáticos envolvidos e adesões significa que um cirurgião não será capaz de ajudar lá dentro... então neste caso, apenas mantenha o suco de ameixa e todos os remédios anti-câncer também se apegam à dieta alcalina e evitar dietas e alimentos ácidos... você pode obter uma lista completa de alimentos alcalinos online de muitos sites
+Tags: herpes genital, gravidez
+Label: -1.0
+
+---
+
+CASO 60
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: pode o ritilan causar um resultado falso positivo para metanfetamina no teste de drogas
+Resposta historica: Olá, está bem, então a sua observação, mas você perdeu o seu período ainda é melhor se você testar apenas se você perde um período ou melhor ainda ter um feito pelo seu médico melhor maneira boa sorte
+Tags: Teste de drogas
+Label: -1.0
+
+---
+
+CASO 61
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Como posso manter os tampões de ouvido da minha menina de 16 meses na piscina ela acabou de ter tubos de ouvido
+Resposta historica: A melhor hora do dia para tomar Celexa é a hora do dia que é mais provável que você se lembre de tomá-lo além de que não há uma hora especial do dia que é melhor também pode ser tomado com ou sem comida, então encontre a hora que é melhor para você e tome-o na mesma hora todos os dias
+Tags: ouvidos
+Label: -1.0
+
+---
+
+CASO 62
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Fiz-me um teste de anticorpos E.V.V. agudo e os meus resultados foram todos negativos.
+Resposta historica: Olá sim uma infecção crônica por EBV também pode ser descartada por este teste se os resultados forem negativos não precisa se preocupar um teste de PCR será mais sensível obrigado
+Tags: Teste de anticorpos EBV agudo
+Label: 1.0
+
+---
+
+CASO 63
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Tive uma análise de esperma , preciso de um segundo médico e mais conselhos .
+Resposta historica: Obrigado pela sua pergunta eu entendo a sua situação alguns destes medicamentos de prescrição pode ser muito caro você pode começar por perguntar ao seu farmacêutico de há uma alternativa genérica ao protônico pantoprazol ainda que seria irresponsável de mim ou de qualquer outra pessoa para fazer recomendações específicas de medicamentos em um fórum como este porque essas escolhas devem levar em conta a sua história médica completa no entanto, eu estou disposto a compartilhar algumas informações públicas amplamente disponíveis com você pantoprazol pertence a uma categoria de medicamentos chamados inibidores de bomba de protões geralmente falando todas as drogas nesta categoria termina com o sufixo omele alguns outros exemplos de inibidores de bomba de protônio incluem azozol azoosec zegerid e lansoprazol prilcid prevalecer embora cada uma dessas drogas é um inibidor de bomba de protões eles funcionam ligeiramente diferente e é muito importante notar que apostar não é o mesmo entre o exemplo de 20mg pantoprazol 20mg protônio de protônio não é o equivalente para usar a melhor dose de protônio
+Tags: Preciso de segunda opinião do médico, análise do sêmen.
+Label: -1.0
+
+---
+
+CASO 64
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Sou uma mulher de 73 anos meu seguro primário é Medicare seguro secundário é EUA vou ser forçado a mudar de seguro secundário e, se sim, quando e a que custo vai minha cobertura mudar tenho um médico de cuidados primários um cardiologista um médico pulmonar e um médico ginecologista vou perder os meus médicos
+Resposta historica: redução da atividade física que pode ser o resultado do câncer ou do tratamento pode levar ao cansaço e falta de energia cientistas descobriram que mesmo atletas saudáveis forçados a passar períodos prolongados na cama ou sentados em cadeiras desenvolver sentimentos de ansiedade depressão fraqueza fadiga e náuseas exercícios moderados regulares podem diminuir esses sentimentos ajudam a permanecer ativo e aumentar a sua energia mesmo durante a terapia contra o câncer é muitas vezes possível continuar a se exercitar de fato pesquisas mostraram que os pacientes com câncer que realizam uma rotina moderada de exercícios têm uma melhor qualidade de vida e melhores resultados aqui estão algumas diretrizes de exercícios para manter em mente se você tem câncer verifique com o seu médico antes de começar um programa de exercícios um bom programa de exercícios começa lentamente permitindo que o seu corpo tempo para manter um cronograma de exercícios regulares exercícios pelo menos três vezes por semana é o tipo ideal de exercícios que você nunca sente dor rígida ou exaustão você experimenta a rigidez de exercícios como um resultado de exercícios físicos e exercícios aeróbicos são mais seguros e o seu corpo é mais seguro se você praticar os exercícios físicos e não se exercitar com um exercício físico físico e exercícios físicos são mais seguros como um resultado de exercícios físicos e exercícios físicos são mais seguros
+Tags: sem tags
+Label: -1.0
+
+---
+
+CASO 65
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Tenho 19 anos e tenho dor no peito, tensão e alta frequência cardíaca.
+Resposta historica: Parece que mais exercícios de ansiedade meditação de ioga e exercícios de estresse serão mais úteis em vez de ir para medicamentos
+Tags: e uma frequência cardíaca elevada? Dor no peito, tensão
+Label: 1.0
+
+---
+
+CASO 66
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: jogador de hóquei tem problemas no tornozelo, contusões e um bom pouco de inchaço.
+Resposta historica: Sinovite e danos na cartilagem parecem ter ocorrido doenças raras como a osteocondrite também devem ser consideradas radiografias e uma tomografia computadorizada ajudará a ver quaisquer lesões ósseas Aspiração sinovial e exame químico ajudarão a procurar quaisquer sinais de sinovite
+Tags: inflamação do tornozelo
+Label: 1.0
+
+---
+
+CASO 67
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Eu tenho uma mancha branca do tamanho de um grão grande de arroz na parte de trás da minha garganta na minha amígdala do lado esquerdo é uma pequena mancha branca, mas é muito fácil de ver na emaminação eu acabei de superar um resfriado que começou com uma dor de garganta muito, mas isso foi cerca de uma semana atrás agora há apenas uma mancha em um lado da minha garganta eu estou preocupado é algum tipo de infecção eu posso tocar a área com a língua e é muito mais quente naquele lado da minha garganta do que o outro lado é levemente irradiado
+Resposta historica: Por favor, sejam respeitosos com este importante site de informação médica da WebMD, não publicando publicidade para os seus produtos. Sua publicação ocupa um espaço valioso para os membros que procuram respostas para as suas perguntas específicas.
+Tags: Garganta, língua, amígdalas, frio, arroz
+Label: -1.0
+
+---
+
+CASO 68
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: é poeira uma causa de uma infecção por estafa é poeira em um ou estabelecer uma causa de pacientes recebendo uma infecção por estafa não necessariamente
+Resposta historica: a poeira pode ser contaminada com bactérias staph nas superfícies especialmente em um hospital não é muito provável que a poeira seja encontrada em uma sala de cirurgia a desinfecção da superfície é muito importante, é claro, para evitar a propagação de qualquer patógeno
+Tags: infecção por estafo
+Label: 1.0
+
+---
+
+CASO 69
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Eu tive pólipos nasais que foram removidos cirurgicamente agora doloroso o que posso fazer
+Resposta historica: É estranho que o seu médico não possa dizer por que você está sangrando neste ponto você deve provavelmente obter uma colonoscopia se você tem seguro pode até ser grátis se eles lhe deram um creme eles provavelmente pensaram que era uma hemorróide também pode ser uma fissura anal mais para dentro ou pode ser um pólipo também pode ser diverticulosis ou diverticulitis que é o que acontece quando o seu intestino grosso desenvolve pequenas bolsas no lado e às vezes eles sangram meu pai quase sangrou até a morte quando um desses deixar ir mas felizmente eles também são muito tratáveis ele está bem, pelo caminho uma colonoscopia vai ser capaz de dizer-lhe muito mais eles não fazem você passar por isso enquanto está completamente acordado, então não é nem mesmo que desconfortável
+Tags: pólipos nasais
+Label: -1.0
+
+---
+
+CASO 70
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: O meu período chegou no dia 19 de Novembro durou 5 dias tive sexo desprotegido hoje 25 de Novembro engravidar?
+Resposta historica: Provavelmente não é improvável que você ovula o dia após o seu período terminou com que disse que se você não quer engravidar seria sábio nunca ter sexo desprotegido não vale a pena se preocupar lembre-se que o corpo é projetado para alcançar a gravidez esperma pode permanecer viável em seu trato genital por dias apenas esperando um óvulo aparecer
+Tags: período, gravidez
+Label: 1.0
+
+---
+
+CASO 71
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: O que é a maneira mais saudável de se ajustar ao jet lag tem sido sentir dor de cabeça depois de voltar de uma viagem à China
+Resposta historica: Eu acho que você vai encontrar esta informação útil <link>
+Tags: jet lag, dor de cabeça
+Label: 1.0
+
+---
+
+CASO 72
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Como é que sei quando é hora de parar de tratar a minha infecção sinusal em casa e ver um médico obrigado
+Resposta historica: Eu entendo por que você se sentiria assustada mulheres enfrentam sentimentos semelhantes sobre a retenção de tampões então você definitivamente não está sozinho se você está muito preocupado que o preservativo ainda está dentro de você sua melhor aposta é procurar atenção médica deixe-me assegurar que qualquer profissional de saúde vale a pena seu sal vai tratar o seu problema com dignidade e preocupação você não precisa se sentir muito envergonhado sobre isso se uma pessoa saudável de outra forma estavam constipada e retendo fezes no recto a resposta óbvia seria usar um laxante baseado em líquido como citrato de magnésio ou polietileno glicol marca nome miralax no entanto, com qualquer condição médica comprometida sistema imunológico ou desidratação não deve usar essas preparações imediatamente sem supervisão médica se você experimentar um inchaço abdominal ou remover a febre eu senti-me por favor procurar atenção médica boa sorte se você está fazendo isso dentro de um dos meus dedos e ter um uso de fezes no recto a resposta óbvia seria usar um laxante como o citrato de magnésio ou o glicol marca miralax eu sei que aconteceu e eu sei que eu não estava tentando removê-lo quando eu tinha um bom momento eu estava pensando e eu não estava pensando e eu mesmo coisa aconteceu e eu sei que eu estava pensando e eu não estava pensando que eu estava fazendo isso quando eu tinha um bom momento eu estava pensando e eu estava pensando em removê-lo quando eu estava pensando que eu estava fazendo o meu parceiro
+Tags: infecção sinusal, visão
+Label: -1.0
+
+---
+
+CASO 73
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Eu acho que eu posso ter estreptococos na garganta meu namorado e eu tive sexo oral no outro dia eu poderia ter passado para a sua área genial
+Resposta historica: Olá é claro que o seu coração vai começar a brincar tendo este problema por tanto tempo os médicos estão lá ainda ou médico para você mesmo não trouxe o seu problema por que você estava no er aqui está um link é do Reino Unido é nhs sobre intoxicação alimentar tem muita ajuda, mas como isso tem sido a longo prazo eu teria pensado que o er seria o melhor lugar para você ver como seu lhe deu tantos problemas <link> apenas google este link para abrir e ler boa sorte
+Tags: sem tags
+Label: -1.0
+
+---
+
+CASO 74
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Como é que uma mulher com 30 cabelos faciais que só tem o período duas vezes por ano começa a tornar-se fértil o suficiente para engravidar que medidas devem ser tomadas para se tornar fértil se você tem mais hormônios masculinos do que hormônios femininos
+Resposta historica: Olá bem você está no caminho certo com os hormônios consulte o seu médico e faça um exame de sangue para os seus hormônios o seu médico deve ser capaz de ajustar o seu hormônio para o que eles devem ser após o seu teste e com sorte ele deve fazê-los certo para você espero que isso te ajude boa sorte
+Tags: cabelo, período, gravidez, fertilidade, hormônio
+Label: 1.0
+
+---
+
+CASO 75
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Tenho uma dor de orelha insuportável há 8 semanas. Agora preciso de uma segunda opinião.
+Resposta historica: seu primeiro e mais importante passo é obter um diagnóstico preciso que se baseia nos resultados do exame você pode precisar ver um ortopedista para um exame de nível superior se o ortopedista acha que você precisaria de estudos de imagem então que seja, mas agora mesmo obter um MRI pode ser prematuro anti-inflamatórios medicamentos podem definitivamente ajudar, mas novamente ter um diagnóstico definitivo é crítico por isso obter uma referência para um especialista
+Tags: lump ubder ear, unbearable earache
+Label: -1.0
+
+---
+
+CASO 76
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Porque é que meu reto está sangrando? Está a sangrar de uma montanha. Eu vi o meu médico da família e ela me designou um médico. Mas o sangramento é maior. Tenho dor e queimação no meu lado e estômago e rutcem.
+Resposta historica: É estranho que o seu médico não possa dizer por que você está sangrando neste ponto você deve provavelmente obter uma colonoscopia se você tem seguro pode até ser grátis se eles lhe deram um creme eles provavelmente pensaram que era uma hemorróide também pode ser uma fissura anal mais para dentro ou pode ser um pólipo também pode ser diverticulosis ou diverticulitis que é o que acontece quando o seu intestino grosso desenvolve pequenas bolsas no lado e às vezes eles sangram meu pai quase sangrou até a morte quando um desses deixar ir mas felizmente eles também são muito tratáveis ele está bem, pelo caminho uma colonoscopia vai ser capaz de dizer-lhe muito mais eles não fazem você passar por isso enquanto está completamente acordado, então não é nem mesmo que desconfortável
+Tags: rectum, pain, burn
+Label: 1.0
+
+---
+
+CASO 77
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: O que eu poderia possivelmente ter uma fibra diarreia crônica vômitos e náuseas eu tenho estado gravemente doente por quase um mês agora eu pensei que eu tive intoxicação alimentar possível fonte de metro avocado que parecia uma sombra incomum de verde cerca de um mês atrás têm tido diarreia crônica quatro seis vezes por dia desde que tem ficado progressivamente pior e agora nos últimos dias eu tenho vómito após a maioria das refeições
+Resposta historica: Olá é claro que o seu coração vai começar a brincar tendo este problema por tanto tempo os médicos estão lá ainda ou médico para você mesmo não trouxe o seu problema por que você estava no er aqui está um link é do Reino Unido é nhs sobre intoxicação alimentar tem muita ajuda, mas como isso tem sido a longo prazo eu teria pensado que o er seria o melhor lugar para você ver como seu lhe deu tantos problemas <link> apenas google este link para abrir e ler boa sorte
+Tags: diarrhea, vomit, nausea, food poisoning, meal
+Label: 1.0
+
+---
+
+CASO 78
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Tenho um pus branco a sair da ponta do meu pênis .
+Resposta historica: Pode ser qualquer outra coisa que não seja herpes. Comece a tomar antibióticos imediatamente. Aplique cremes locais.
+Tags: pus coming out penis stds
+Label: -1.0
+
+---
+
+CASO 79
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Como o exercício afeta o nível de energia quando você tem câncer
+Resposta historica: redução da atividade física que pode ser o resultado do câncer ou do tratamento pode levar ao cansaço e falta de energia cientistas descobriram que mesmo atletas saudáveis forçados a passar períodos prolongados na cama ou sentados em cadeiras desenvolver sentimentos de ansiedade depressão fraqueza fadiga e náuseas exercícios moderados regulares podem diminuir esses sentimentos ajudam a permanecer ativo e aumentar a sua energia mesmo durante a terapia contra o câncer é muitas vezes possível continuar a se exercitar de fato pesquisas mostraram que os pacientes com câncer que realizam uma rotina moderada de exercícios têm uma melhor qualidade de vida e melhores resultados aqui estão algumas diretrizes de exercícios para manter em mente se você tem câncer verifique com o seu médico antes de começar um programa de exercícios um bom programa de exercícios começa lentamente permitindo que o seu corpo tempo para manter um cronograma de exercícios regulares exercícios pelo menos três vezes por semana é o tipo ideal de exercícios que você nunca sente dor rígida ou exaustão você experimenta a rigidez de exercícios como um resultado de exercícios físicos e exercícios aeróbicos são mais seguros e o seu corpo é mais seguro se você praticar os exercícios físicos e não se exercitar com um exercício físico físico e exercícios físicos são mais seguros como um resultado de exercícios físicos e exercícios físicos são mais seguros
+Tags: cancer, exercise
+Label: 1.0
+
+---
+
+CASO 80
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: câncer de gânglios linfáticos com bloqueio intestinal O médico diz que é muito perigoso para operar
+Resposta historica: Desculpa a dor, entendo os teus sentimentos nesta idade não é recomendável tentar cirurgias, pois não é garantido que o paciente possa tolerar vitalmente... também ter muitos gânglios linfáticos envolvidos e adesões significa que um cirurgião não será capaz de ajudar lá dentro... então neste caso, apenas mantenha o suco de ameixa e todos os remédios anti-câncer também se apegam à dieta alcalina e evitar dietas e alimentos ácidos... você pode obter uma lista completa de alimentos alcalinos online de muitos sites
+Tags: cancer of lymph nodes with bowel blockage
+Label: 1.0
+
+---
+
+CASO 81
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Acho que tenho herpes descobri uma grande bolha e depois pequenas bolhas na minha vagina.
+Resposta historica: Pode ser qualquer outra coisa que não seja herpes. Comece a tomar antibióticos imediatamente. Aplique cremes locais.
+Tags: i think i have herpes discoverd a big bump
+Label: 1.0
+
+---
+
+CASO 82
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Eu tenho a resistência à insulina doc prescrito januvia 10mg isto vai funcionar
+Resposta historica: Olá é claro que o seu coração vai começar a brincar tendo este problema por tanto tempo os médicos estão lá ainda ou médico para você mesmo não trouxe o seu problema por que você estava no er aqui está um link é do Reino Unido é nhs sobre intoxicação alimentar tem muita ajuda, mas como isso tem sido a longo prazo eu teria pensado que o er seria o melhor lugar para você ver como seu lhe deu tantos problemas <link> apenas google este link para abrir e ler boa sorte
+Tags: i have insulin resistance
+Label: -1.0
+
+---
+
+CASO 83
+Fonte: validation_data_chatbot_pt.csv
+Pergunta/Sintomas: Eu tenho uma dor de orelha por mais de 24 horas eu realmente chorei para dormir ontem à noite da dor aguda por favor, ajude as coisas tentou ibuprofeno não fez nada de tudo benadryl também não fez nada de tudo roupa quente chuveiro quente nenhum alívio hyland é gotas de orelha nada
+Resposta historica: Se você tem uma verdadeira alergia aos medicamentos sulfados, então o Lasix pode não ser para você contém um produto sulfado se tiver dificuldade em respirar ou suas vias aéreas sentirem que estão se fechando ou uma erupção cutânea se desenvolveu especificamente no tronco do corpo, então você deve parar de tomar este medicamento imediatamente e consultar o seu farmacêutico e médico é importante diferenciar entre alergias a medicamentos e efeitos colaterais se tiver experimentado efeitos colaterais intoleráveis a medicamentos que contêm produtos sulfados que não significam que você é alérgico trabalhe com o farmacêutico e médico local para reevaluar esta situação e para ter certeza de que você está tomando o medicamento adequado para você
+Tags: ears, crying, pain
+Label: -1.0
+
+---
+

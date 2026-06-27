@@ -1,0 +1,7 @@
+chromadb
+torch
+transformers
+pandas
+streamlit
+sentencepiece
+sacremoses

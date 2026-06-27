@@ -1,0 +1,485 @@
+from __future__ import annotations
+
+import json
+import re
+import urllib.error
+import urllib.request
+from datetime import datetime
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from typing import Any
+
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "validation_data_chatbot.csv"
+STATIC_DIR = BASE_DIR / "iaProntuario"
+CHROMA_DIR = DATA_DIR / "chroma_db"
+COLLECTION_NAME = "casos_clinicos_biobertpt_pt"
+EMBEDDING_MODEL_NAME = "pucpr/biobertpt-clin"
+OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
+OLLAMA_MODEL = "mistral"
+TOP_K = 3
+FETCH_K = 10
+BATCH_SIZE = 8
+
+# ---------------------------------------------------------------------------
+# Configuracao de hardware — ajuste conforme sua maquina
+# ---------------------------------------------------------------------------
+import multiprocessing as _mp
+# Numero de threads de CPU para inferencia (usa todos os nucleos logicos)
+CPU_THREADS = _mp.cpu_count()
+# Numero de layers do modelo carregadas na GPU (35 = modelo inteiro no Mistral 7B)
+# Com 6GB VRAM o Mistral 7B quantizado (Q4) cabe quase todo na GPU
+GPU_LAYERS = 35
+# Tamanho do contexto — maior = mais RAM/VRAM usada
+NUM_CTX = 4096
+# Tamanho do batch de prompt (potencias de 2; 512 e seguro com 6GB VRAM)
+NUM_BATCH = 512
+
+MANCHESTER_REFERENCE = """\
+Classificacao de Manchester:
+- Vermelha: risco imediato de vida, atendimento imediato.
+- Laranja: muito urgente, alto risco de deterioracao rapida.
+- Amarela: urgente, precisa de avaliacao medica em curto prazo.
+- Verde: pouca urgencia, paciente estavel sem sinais de gravidade imediata.
+- Azul: nao urgente, quadro de baixa complexidade e sem sinais de alarme.
+
+Sinais de alerta que aumentam prioridade:
+- dor toracica intensa ou dor no peito com sudorese, nausea, irradiacao ou falta de ar
+- falta de ar importante, cianose ou saturacao baixa
+- rebaixamento de consciencia, confusao mental ou convulsao
+- deficit neurologico focal, fala arrastada ou suspeita de AVC
+- sangramento importante, choque, hipotensao ou sinais de sepse
+- febre alta persistente com toxemia, rigidez de nuca ou dor intensa fora de proporcao
+"""
+
+_embedding_components: dict[str, Any] | None = None
+_collection: Any | None = None
+
+
+def clean_text(text: Any) -> str:
+    if text is None:
+        return ""
+    text = str(text).replace("\n", " ").replace("\r", " ")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def require_package(module_name: str, pip_name: str | None = None) -> Any:
+    import importlib
+
+    try:
+        return importlib.import_module(module_name)
+    except ImportError as exc:
+        package_label = pip_name or module_name
+        raise RuntimeError(f"Pacote ausente: instale com `pip install {package_label}`.") from exc
+
+
+def get_embedding_components() -> dict[str, Any]:
+    global _embedding_components
+    if _embedding_components is not None:
+        return _embedding_components
+
+    torch = require_package("torch")
+    transformers = require_package("transformers")
+
+    tokenizer = transformers.AutoTokenizer.from_pretrained(EMBEDDING_MODEL_NAME)
+    model = transformers.AutoModel.from_pretrained(EMBEDDING_MODEL_NAME)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model.to(device)
+    model.eval()
+
+    _embedding_components = {
+        "torch": torch,
+        "tokenizer": tokenizer,
+        "model": model,
+        "device": device,
+    }
+    return _embedding_components
+
+
+def embed_texts(texts: list[str]) -> list[list[float]]:
+    components = get_embedding_components()
+    torch = components["torch"]
+    tokenizer = components["tokenizer"]
+    model = components["model"]
+    device = components["device"]
+
+    embeddings: list[list[float]] = []
+    with torch.inference_mode():
+        for start in range(0, len(texts), BATCH_SIZE):
+            batch = texts[start : start + BATCH_SIZE]
+            encoded = tokenizer(
+                batch,
+                return_tensors="pt",
+                truncation=True,
+                padding=True,
+                max_length=512,
+            )
+            encoded = {key: value.to(device) for key, value in encoded.items()}
+            outputs = model(**encoded)
+            hidden = outputs.last_hidden_state
+            mask = encoded["attention_mask"].unsqueeze(-1).float()
+            pooled = (hidden * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-9)
+            normalized = torch.nn.functional.normalize(pooled, p=2, dim=1)
+            embeddings.extend(normalized.cpu().tolist())
+    return embeddings
+
+
+def get_chroma_collection() -> Any:
+    global _collection
+    if _collection is not None:
+        return _collection
+
+    chromadb = require_package("chromadb")
+    client = chromadb.PersistentClient(path=str(CHROMA_DIR))
+    _collection = client.get_or_create_collection(name=COLLECTION_NAME)
+    return _collection
+
+
+def collection_count() -> int:
+    collection = get_chroma_collection()
+    data = collection.get(include=[])
+    return len(data.get("ids", []))
+
+
+def extract_keywords_for_rerank(text: str) -> list[str]:
+    low = text.lower()
+    critical_terms = [
+        "dor toracica",
+        "dor torácica",
+        "dor no peito",
+        "peito",
+        "irradia",
+        "braco esquerdo",
+        "braço esquerdo",
+        "mandibula",
+        "mandíbula",
+        "sudorese",
+        "falta de ar",
+        "dispneia",
+        "saturacao",
+        "saturação",
+        "spo2",
+        "cianose",
+        "confusao",
+        "confusão",
+        "inconsciencia",
+        "inconsciência",
+        "desmaio",
+        "convulsao",
+        "convulsão",
+        "sangramento",
+        "hemorragia",
+        "hipotensao",
+        "hipotensão",
+        "febre alta",
+        "rigidez de nuca",
+        "avc",
+        "fala arrastada",
+        "forca no braço",
+        "força no braço",
+        "sepse",
+    ]
+    return [term for term in critical_terms if term in low]
+
+
+def rerank_pairs_hybrid(query: str, pairs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    keywords = extract_keywords_for_rerank(query)
+    if not keywords:
+        return pairs
+
+    def keyword_score(document: str) -> int:
+        low = document.lower()
+        return sum(1 for keyword in keywords if keyword in low)
+
+    best = max(
+        pairs,
+        key=lambda item: (
+            keyword_score(item["document"]),
+            -float(item["distance"]) if item["distance"] is not None else float("-inf"),
+        ),
+    )
+    return [best] + [item for item in pairs if item != best]
+
+
+def search_similar_cases(query: str, top_k: int = TOP_K) -> list[dict[str, Any]]:
+    cleaned = clean_text(query)
+    if not cleaned:
+        return []
+
+    collection = get_chroma_collection()
+    query_embedding = embed_texts([cleaned])[0]
+    results = collection.query(query_embeddings=[query_embedding], n_results=max(FETCH_K, top_k))
+
+    documents = results.get("documents", [[]])[0]
+    distances = results.get("distances", [[]])[0]
+    ids = results.get("ids", [[]])[0]
+
+    ranked = []
+    for item_id, document, distance in zip(ids, documents, distances):
+        distance_value = float(distance)
+        ranked.append(
+            {
+                "id": item_id,
+                "document": document,
+                "distance": distance_value,
+                "score": 1 / (1 + distance_value),
+            }
+        )
+
+    ranked.sort(key=lambda item: item["distance"])
+    return rerank_pairs_hybrid(cleaned, ranked)[:top_k]
+
+
+def history_to_text(history: list[dict[str, Any]]) -> str:
+    lines = []
+    for item in history[-10:]:
+        role = "ENFERMAGEM" if item.get("role") == "user" else "IA"
+        lines.append(f"{role}: {clean_text(item.get('text', ''))}")
+    return "\n".join(line for line in lines if line.strip())
+
+
+def latest_user_text(history: list[dict[str, Any]]) -> str:
+    for item in reversed(history):
+        if item.get("role") == "user" and clean_text(item.get("text")):
+            return clean_text(item.get("text"))
+    return ""
+
+
+def build_context_text(similar_cases: list[dict[str, Any]]) -> str:
+    if not similar_cases:
+        return "Nenhum caso similar recuperado."
+
+    best = similar_cases[0]
+    others = similar_cases[1:]
+    text = (
+        "CASO MAIS PROXIMO (referencia; pode ter sintomas diferentes):\n"
+        f"- dist={best['distance']:.4f}, score={best['score']:.4f}\n"
+        f"- {best['document']}\n\n"
+        "OUTROS CASOS PROXIMOS (apoio secundario; podem conflitar):\n"
+    )
+    if not others:
+        return text + "- nenhum\n"
+    return text + "\n".join(
+        f"- dist={item['distance']:.4f}, score={item['score']:.4f}\n  {item['document']}"
+        for item in others
+    )
+
+
+def build_triage_messages(history: list[dict[str, Any]]) -> list[dict[str, str]]:
+    symptoms = latest_user_text(history)
+    similar_cases = search_similar_cases(symptoms, top_k=TOP_K)
+    context_text = build_context_text(similar_cases)
+    conversation = history_to_text(history)
+
+    system_prompt = (
+        "Voce e um assistente de apoio a triagem clinica hospitalar com foco educacional.\n\n"
+        "RESPONDA OBRIGATORIAMENTE EM PORTUGUES DO BRASIL.\n"
+        "NUNCA responda em ingles.\n\n"
+        "TAREFA:\n"
+        "- Auxiliar a equipe de enfermagem a coletar informacoes clinicas relevantes.\n"
+        "- Identificar sinais de alarme e sugerir prioridade pelo Protocolo de Manchester quando houver dados suficientes.\n"
+        "- Fazer no maximo 3 perguntas objetivas quando faltarem informacoes importantes.\n\n"
+        "REGRAS DE SEGURANCA/CONSISTENCIA:\n"
+        "- Nao invente sintomas, sinais vitais, historico ou exame fisico.\n"
+        "- Os casos similares servem apenas como contexto e podem conter sintomas diferentes.\n"
+        "- A decisao deve ser baseada principalmente no novo caso e na conversa atual.\n"
+        "- Se houver sinal de gravidade, priorize seguranca e atendimento imediato.\n\n"
+        f"{MANCHESTER_REFERENCE}"
+    )
+    user_prompt = (
+        "CONVERSA ATUAL:\n"
+        f"{conversation}\n\n"
+        "NOVO TRECHO/SINTOMAS MAIS RECENTES (fonte principal):\n"
+        f"{symptoms}\n\n"
+        "CASOS CLINICOS SIMILARES RECUPERADOS POR RAG:\n"
+        f"{context_text}\n\n"
+        "Responda como assistente de triagem. Seja conciso, indique sinais de alerta se existirem, "
+        "e faca ate 3 perguntas clinicas objetivas para completar a triagem."
+    )
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
+
+
+def build_prontuario_messages(
+    patient_name: str,
+    history: list[dict[str, Any]],
+    forced_urgency: str = "",
+) -> list[dict[str, str]]:
+    symptoms = history_to_text(history)
+    similar_cases = search_similar_cases(symptoms, top_k=TOP_K)
+    context_text = build_context_text(similar_cases)
+    now = datetime.now().strftime("%d/%m/%Y %H:%M")
+    urgency_rule = (
+        f"Urgencia definida manualmente pela interface: {forced_urgency}."
+        if forced_urgency
+        else "Classifique pela Manchester: VERMELHO, LARANJA, AMARELO, VERDE ou AZUL."
+    )
+
+    system_prompt = (
+        "Voce e um assistente de apoio a prontuario clinico estruturado.\n"
+        "Responda APENAS com JSON valido, sem markdown, sem comentarios fora do JSON.\n"
+        "Use portugues do Brasil. Nao invente sinais, exames, historico ou valores ausentes.\n"
+        "Use os casos similares apenas como apoio contextual, sem copiar sintomas que nao aparecam na conversa.\n\n"
+        f"{MANCHESTER_REFERENCE}"
+    )
+    user_prompt = f"""\
+PACIENTE: {clean_text(patient_name) or "Nao identificado"}
+DATA: {now}
+{urgency_rule}
+
+CONVERSA DE TRIAGEM:
+{symptoms}
+
+CASOS CLINICOS SIMILARES RECUPERADOS POR RAG:
+{context_text}
+
+Gere exatamente este JSON:
+{{
+  "paciente": "{clean_text(patient_name) or "Paciente"}",
+  "dataHora": "{now}",
+  "urgencia": "VERMELHO|LARANJA|AMARELO|VERDE|AZUL",
+  "urgenciaMotivo": "justificativa em 1 frase",
+  "queixaPrincipal": "queixa em 1-2 frases",
+  "historicoDoenca": "HDA objetiva com inicio, duracao, evolucao e associados quando informados",
+  "sinaisVitais": {{ "pa":"N/I", "fc":"N/I", "fr":"N/I", "temp":"N/I", "spo2":"N/I", "dor":"N/I" }},
+  "sintomasPrincipais": ["sintoma principal"],
+  "sintomasSecundarios": ["sintoma secundario"],
+  "historicoMedico": "comorbidades, medicamentos, alergias ou N/I",
+  "hipoteses": [{{"diagnostico":"hipotese", "probabilidade":"alta|media|baixa", "justificativa":"motivo"}}],
+  "examesSugeridos": [{{"exame":"exame", "justificativa":"motivo"}}],
+  "condutaSugerida": "condutas iniciais seguras e coerentes com a prioridade",
+  "alertas": "sinais de alarme, limites e incertezas"
+}}
+"""
+    return [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
+
+
+def call_ollama(messages: list[dict[str, str]], temperature: float, max_tokens: int) -> str:
+    payload = {
+        "model": OLLAMA_MODEL,
+        "messages": messages,
+        "stream": False,
+        "options": {
+            "temperature": temperature,
+            "num_predict": max_tokens,
+            # Hardware: usa GPU ao maximo, CPU como overflow
+            "num_gpu": GPU_LAYERS,      # layers na VRAM (35 = modelo inteiro Mistral 7B Q4)
+            "num_thread": CPU_THREADS,  # threads de CPU para layers que nao cabem na GPU
+            "num_ctx": NUM_CTX,         # janela de contexto
+            "num_batch": NUM_BATCH,     # batch size do prompt (velocidade de pre-fill)
+            "f16_kv": True,             # KV cache em float16 (menos VRAM, mesma qualidade)
+            "low_vram": False,          # False = prioriza velocidade sobre economia de VRAM
+        },
+    }
+    data = json.dumps(payload).encode("utf-8")
+    request = urllib.request.Request(
+        OLLAMA_URL,
+        data=data,
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=420) as response:
+            body = json.loads(response.read().decode("utf-8"))
+    except urllib.error.URLError as exc:
+        raise RuntimeError(
+            "Nao foi possivel conectar ao Ollama. Confirme se o Ollama esta aberto "
+            "e se o modelo foi baixado com `ollama pull mistral`."
+        ) from exc
+
+    content = body.get("message", {}).get("content", "")
+    if not content:
+        raise RuntimeError("O Ollama respondeu sem conteudo.")
+    return content.strip()
+
+
+def parse_json_response(raw: str) -> dict[str, Any]:
+    cleaned = raw.replace("```json", "").replace("```", "").strip()
+    start = cleaned.find("{")
+    end = cleaned.rfind("}")
+    if start != -1 and end != -1:
+        cleaned = cleaned[start : end + 1]
+    return json.loads(cleaned)
+
+
+def json_response(handler: SimpleHTTPRequestHandler, status: int, payload: dict[str, Any]) -> None:
+    encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    handler.send_response(status)
+    handler.send_header("Content-Type", "application/json; charset=utf-8")
+    handler.send_header("Access-Control-Allow-Origin", "*")
+    handler.send_header("Access-Control-Allow-Headers", "Content-Type")
+    handler.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+    handler.send_header("Content-Length", str(len(encoded)))
+    handler.end_headers()
+    handler.wfile.write(encoded)
+
+
+class TriageHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, directory=str(STATIC_DIR), **kwargs)
+
+    def end_headers(self) -> None:
+        self.send_header("Access-Control-Allow-Origin", "*")
+        super().end_headers()
+
+    def do_OPTIONS(self) -> None:
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.end_headers()
+
+    def do_GET(self) -> None:
+        if self.path == "/api/health":
+            try:
+                count = collection_count()
+                json_response(self, 200, {"ok": True, "indexedCases": count, "model": OLLAMA_MODEL})
+            except Exception as exc:
+                json_response(self, 500, {"ok": False, "error": str(exc)})
+            return
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            body = self.rfile.read(length).decode("utf-8") if length else "{}"
+            payload = json.loads(body)
+
+            if self.path == "/api/triage-message":
+                messages = build_triage_messages(payload.get("history", []))
+                reply = call_ollama(messages, temperature=0.25, max_tokens=700)
+                json_response(self, 200, {"reply": reply})
+                return
+
+            if self.path == "/api/generate-prontuario":
+                messages = build_prontuario_messages(
+                    payload.get("patientName", ""),
+                    payload.get("history", []),
+                    payload.get("forcedUrgency", ""),
+                )
+                raw = call_ollama(messages, temperature=0.15, max_tokens=1600)
+                json_response(self, 200, {"prontuario": parse_json_response(raw)})
+                return
+
+            json_response(self, 404, {"error": "Endpoint nao encontrado."})
+        except Exception as exc:
+            json_response(self, 500, {"error": str(exc)})
+
+
+def main() -> None:
+    host = "127.0.0.1"
+    port = 8000
+    server = ThreadingHTTPServer((host, port), TriageHandler)
+    print(f"ClinicAI local em http://{host}:{port}")
+    print("Endpoints: /api/health, /api/triage-message, /api/generate-prontuario")
+    server.serve_forever()
+
+
+if __name__ == "__main__":
+    main()
