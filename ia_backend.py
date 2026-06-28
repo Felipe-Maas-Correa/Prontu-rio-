@@ -18,6 +18,13 @@ COLLECTION_NAME = "casos_clinicos_biobertpt_pt"
 EMBEDDING_MODEL_NAME = "pucpr/biobertpt-clin"
 OLLAMA_URL = "http://127.0.0.1:11434/api/chat"
 OLLAMA_MODEL = "mistral"
+# Origens autorizadas a chamar a API (a interface e servida pelo proprio
+# backend, entao apenas o localhost precisa de acesso). Evita que outros
+# sites abertos no navegador chamem a API local e vazem dados de triagem.
+ALLOWED_ORIGINS = {
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+}
 TOP_K = 3
 FETCH_K = 10
 BATCH_SIZE = 8
@@ -412,9 +419,6 @@ def json_response(handler: SimpleHTTPRequestHandler, status: int, payload: dict[
     encoded = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     handler.send_response(status)
     handler.send_header("Content-Type", "application/json; charset=utf-8")
-    handler.send_header("Access-Control-Allow-Origin", "*")
-    handler.send_header("Access-Control-Allow-Headers", "Content-Type")
-    handler.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
     handler.send_header("Content-Length", str(len(encoded)))
     handler.end_headers()
     handler.wfile.write(encoded)
@@ -424,15 +428,21 @@ class TriageHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, directory=str(STATIC_DIR), **kwargs)
 
+    def _send_cors_headers(self) -> None:
+        # So devolve cabecalhos CORS para origens locais autorizadas.
+        origin = self.headers.get("Origin")
+        if origin in ALLOWED_ORIGINS:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+
     def end_headers(self) -> None:
-        self.send_header("Access-Control-Allow-Origin", "*")
+        self._send_cors_headers()
         super().end_headers()
 
     def do_OPTIONS(self) -> None:
         self.send_response(204)
-        self.send_header("Access-Control-Allow-Origin", "*")
-        self.send_header("Access-Control-Allow-Headers", "Content-Type")
-        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self._send_cors_headers()
         self.end_headers()
 
     def do_GET(self) -> None:

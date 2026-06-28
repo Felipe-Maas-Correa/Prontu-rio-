@@ -17,6 +17,14 @@ const app = (() => {
   /* ─── Refs DOM ─── */
   const $ = id => document.getElementById(id);
 
+  /* ─── Seguranca: escapa texto antes de inserir via innerHTML ─── */
+  const esc = (value) => String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
   /* ─── Init ─── */
   function init() {
     newSession(false);
@@ -122,9 +130,9 @@ const app = (() => {
 
       const urgClass = s.urgency ? s.urgency.toLowerCase() : 'default';
       btn.innerHTML = `
-        <span class="session-dot ${urgClass}"></span>
-        <span class="session-name">${s.name}</span>
-        <span class="session-time">${s.time}</span>
+        <span class="session-dot ${esc(urgClass)}"></span>
+        <span class="session-name">${esc(s.name)}</span>
+        <span class="session-time">${esc(s.time)}</span>
       `;
       list.appendChild(btn);
     });
@@ -304,7 +312,7 @@ const app = (() => {
     } catch (err) {
       $('prontuarioContent').innerHTML = `
         <div class="alert-strip" style="margin-top:20px">
-          ⚠️ ${err.message}
+          ⚠️ ${esc(err.message)}
         </div>`;
     } finally {
       isLoading = false;
@@ -336,62 +344,62 @@ const app = (() => {
     ];
 
     const chipsHtml = (arr, cls = '') =>
-      (arr || []).map(s => `<span class="chip ${cls}">${s}</span>`).join('');
+      (arr || []).map(s => `<span class="chip ${esc(cls)}">${esc(s)}</span>`).join('');
 
     const hipHtml = (arr) =>
       (arr || []).map((h, i) => `
         <div class="hyp-item">
           <div class="hyp-rank">${i + 1}</div>
           <div class="hyp-body">
-            <div class="hyp-name">${h.diagnostico}</div>
-            <div class="hyp-reason">${h.justificativa}</div>
+            <div class="hyp-name">${esc(h.diagnostico)}</div>
+            <div class="hyp-reason">${esc(h.justificativa)}</div>
           </div>
-          <div class="hyp-prob">${(h.probabilidade || '').toUpperCase()}</div>
+          <div class="hyp-prob">${esc((h.probabilidade || '').toUpperCase())}</div>
         </div>`).join('');
 
     const examsHtml = (arr) =>
       (arr || []).map(e => `
         <div class="exam-row">
-          <span class="exam-name">${e.exame}</span>
-          <span class="exam-reason">${e.justificativa}</span>
+          <span class="exam-name">${esc(e.exame)}</span>
+          <span class="exam-reason">${esc(e.justificativa)}</span>
         </div>`).join('');
 
     const vitalsHtml = vitals.map(v => `
       <div class="vital-card">
-        <div class="vital-label">${v.label}</div>
-        <div class="vital-value">${v.value}</div>
+        <div class="vital-label">${esc(v.label)}</div>
+        <div class="vital-value">${esc(v.value)}</div>
       </div>`).join('');
 
     const html = `
       <div class="pront-doc">
         <div class="pront-top">
           <div>
-            <div class="pront-patient">${d.paciente || 'Paciente'}</div>
-            <div class="pront-datetime">${d.dataHora}</div>
+            <div class="pront-patient">${esc(d.paciente || 'Paciente')}</div>
+            <div class="pront-datetime">${esc(d.dataHora)}</div>
           </div>
-          <div class="urgency-pill ${urg}">${d.urgencia || 'N/A'}</div>
+          <div class="urgency-pill ${esc(urg)}">${esc(d.urgencia || 'N/A')}</div>
         </div>
 
         ${d.urgenciaMotivo ? `
         <div style="margin-bottom:16px;font-size:13px;color:var(--text-muted);font-style:italic">
-          ${d.urgenciaMotivo}
+          ${esc(d.urgenciaMotivo)}
         </div>` : ''}
 
         <div class="vital-grid">${vitalsHtml}</div>
 
-        ${_section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>', 'Queixa Principal', `<p>${d.queixaPrincipal || '—'}</p>`)}
-        ${_section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>', 'Histórico da Doença Atual', `<p>${d.historicoDoenca || '—'}</p>`)}
+        ${_section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>', 'Queixa Principal', `<p>${esc(d.queixaPrincipal || '—')}</p>`)}
+        ${_section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>', 'Histórico da Doença Atual', `<p>${esc(d.historicoDoenca || '—')}</p>`)}
 
         ${(d.sintomasPrincipais?.length || d.sintomasSecundarios?.length) ? _section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 15.803 7.5 7.5 0 0015.803 15.803z"/></svg>', 'Sintomas Identificados', `
           ${d.sintomasPrincipais?.length ? `<p style="margin-bottom:8px"><strong>Principais:</strong></p><div class="chip-row" style="margin-bottom:12px">${chipsHtml(d.sintomasPrincipais, 'danger')}</div>` : ''}
           ${d.sintomasSecundarios?.length ? `<p style="margin-bottom:8px"><strong>Secundários:</strong></p><div class="chip-row">${chipsHtml(d.sintomasSecundarios, 'warn')}</div>` : ''}
         `) : ''}
 
-        ${_section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg>', 'Histórico Médico', `<p>${d.historicoMedico || 'Sem informações relevantes relatadas.'}</p>`)}
+        ${_section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg>', 'Histórico Médico', `<p>${esc(d.historicoMedico || 'Sem informações relevantes relatadas.')}</p>`)}
         ${d.hipoteses?.length       ? _section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>', 'Hipóteses Diagnósticas',  `<div class="hyp-list">${hipHtml(d.hipoteses)}</div>`) : ''}
         ${d.examesSugeridos?.length ? _section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"/></svg>', 'Exames Sugeridos',        `<div>${examsHtml(d.examesSugeridos)}</div>`) : ''}
-        ${_section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>', 'Conduta Inicial Sugerida', `<p>${d.condutaSugerida || '—'}</p>`)}
-        ${d.alertas ? _section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>', 'Alertas e Sinais de Alarme', `<div class="alert-strip">${d.alertas}</div>`) : ''}
+        ${_section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>', 'Conduta Inicial Sugerida', `<p>${esc(d.condutaSugerida || '—')}</p>`)}
+        ${d.alertas ? _section('<svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>', 'Alertas e Sinais de Alarme', `<div class="alert-strip">${esc(d.alertas)}</div>`) : ''}
 
         <div class="pront-footer">
           Documento gerado por IA — MedTriagem<br>
