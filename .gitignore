@@ -5,6 +5,11 @@ ChavePI.txt
 *.key
 .env
 .env.*
+# ...mas o template de exemplo (sem segredos) deve ser versionado:
+!.env.example
+# Chave de conta de servico do Firebase (Admin SDK), caso seja usada no futuro
+serviceAccountKey.json
+firebase-service-account*.json
 
 # ==========================================================
 # Ambientes virtuais Python

@@ -98,6 +98,14 @@ Abra a interface em **http://127.0.0.1:8000**.
 └── RESUMO_MODELO_ODS_TRABALHO_PI.md  # resumo acadêmico (ODS)
 ```
 
+## Autenticação (Firebase)
+
+O acesso ao app é protegido por login (email/senha) via **Firebase Authentication**, com
+papéis **usuário** e **administrador** armazenados no **Cloud Firestore**. As credenciais
+ficam no arquivo `.env` (fora do controle de versão) e são entregues ao frontend pelo
+backend. O passo a passo completo de configuração está em
+[FIREBASE_SETUP.md](FIREBASE_SETUP.md).
+
 ## Tecnologias
 
 Python · ChromaDB · Transformers (`pucpr/biobertpt-clin`) · PyTorch · Ollama (Mistral) · HTML/CSS/JS

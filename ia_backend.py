@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import urllib.error
 import urllib.request
@@ -11,6 +12,41 @@ from typing import Any
 
 
 BASE_DIR = Path(__file__).resolve().parent
+
+
+def load_env(path: Path) -> None:
+    """Carrega variaveis de um arquivo .env para os.environ (parser simples,
+    sem dependencias externas). Variaveis ja definidas no ambiente tem
+    prioridade e nao sao sobrescritas."""
+    if not path.exists():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+load_env(BASE_DIR / ".env")
+
+
+def get_firebase_config() -> dict[str, str]:
+    """Monta a configuracao publica do Firebase Web a partir do .env.
+    Estes valores NAO sao segredos (ficam visiveis no cliente), mas mante-los
+    no .env evita escreve-los no codigo versionado."""
+    return {
+        "apiKey": os.environ.get("FIREBASE_API_KEY", ""),
+        "authDomain": os.environ.get("FIREBASE_AUTH_DOMAIN", ""),
+        "projectId": os.environ.get("FIREBASE_PROJECT_ID", ""),
+        "storageBucket": os.environ.get("FIREBASE_STORAGE_BUCKET", ""),
+        "messagingSenderId": os.environ.get("FIREBASE_MESSAGING_SENDER_ID", ""),
+        "appId": os.environ.get("FIREBASE_APP_ID", ""),
+    }
+
 DATA_DIR = BASE_DIR / "validation_data_chatbot.csv"
 STATIC_DIR = BASE_DIR / "iaProntuario"
 CHROMA_DIR = DATA_DIR / "chroma_db"
@@ -452,6 +488,16 @@ class TriageHandler(SimpleHTTPRequestHandler):
                 json_response(self, 200, {"ok": True, "indexedCases": count, "model": OLLAMA_MODEL})
             except Exception as exc:
                 json_response(self, 500, {"ok": False, "error": str(exc)})
+            return
+        if self.path == "/api/firebase-config":
+            config = get_firebase_config()
+            if not config.get("apiKey") or not config.get("projectId"):
+                json_response(self, 500, {
+                    "error": "Firebase nao configurado. Preencha o arquivo .env "
+                             "com as credenciais do projeto (veja .env.example)."
+                })
+                return
+            json_response(self, 200, config)
             return
         super().do_GET()
 

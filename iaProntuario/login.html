@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClinicAI — Acesso</title>
+  <style>
+    :root {
+      --bg: #0c1117;
+      --card: #161c26;
+      --border: #232c3a;
+      --text: #e6edf3;
+      --text-muted: #8b97a7;
+      --primary: #2f81f7;
+      --primary-hover: #4c93f9;
+      --danger: #f85149;
+      --ok: #3fb950;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 380px;
+      padding: 32px 28px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.4);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 6px;
+    }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, #2f81f7, #1f6feb);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-icon svg { width: 22px; height: 22px; color: #fff; }
+    .brand h1 { font-size: 18px; font-weight: 700; }
+    .subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 20px; background: var(--bg); padding: 4px; border-radius: 10px; }
+    .tab {
+      flex: 1; padding: 9px; border: none; border-radius: 8px;
+      background: transparent; color: var(--text-muted);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
+    label { display: block; font-size: 12px; color: var(--text-muted); margin: 14px 0 6px; }
+    input {
+      width: 100%; padding: 11px 12px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 9px; color: var(--text); font-size: 14px;
+    }
+    input:focus { outline: none; border-color: var(--primary); }
+    .btn {
+      width: 100%; margin-top: 22px; padding: 12px;
+      background: var(--primary); color: #fff; border: none;
+      border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .msg { margin-top: 16px; font-size: 13px; min-height: 18px; text-align: center; }
+    .msg.error { color: var(--danger); }
+    .msg.ok { color: var(--ok); }
+    .hint { margin-top: 18px; font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+        </svg>
+      </div>
+      <h1>ClinicAI</h1>
+    </div>
+    <p class="subtitle">Triagem inteligente — acesse sua conta</p>
+
+    <div class="tabs">
+      <button class="tab active" id="tabLogin" type="button">Entrar</button>
+      <button class="tab" id="tabSignup" type="button">Criar conta</button>
+    </div>
+
+    <form id="authForm" autocomplete="on">
+      <div id="nameField" style="display:none">
+        <label for="displayName">Nome completo</label>
+        <input type="text" id="displayName" placeholder="Seu nome" />
+      </div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="voce@exemplo.com" required />
+
+      <label for="password">Senha</label>
+      <input type="password" id="password" placeholder="Mínimo 6 caracteres" minlength="6" required />
+
+      <button class="btn" id="submitBtn" type="submit">Entrar</button>
+    </form>
+
+    <div class="msg" id="msg"></div>
+    <p class="hint">O acesso é restrito à equipe autorizada.<br>Novas contas entram como <strong>usuário comum</strong>.</p>
+  </div>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+rules_version = '2';
+
+// ==========================================================
+// Regras de seguranca do Firestore — ClinicAI / IA-Triagem
+// Cole estas regras em: Firebase Console > Firestore Database >
+// aba "Regras" > Publicar.
+// ==========================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function myRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && myRole() == 'admin';
+    }
+
+    match /users/{uid} {
+      // Ler: o proprio usuario ou um admin.
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Criar: somente o proprio documento, e SEMPRE com papel 'user'.
+      // Impede que alguem se cadastre ja como admin.
+      allow create: if isSignedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == 'user';
+
+      // Atualizar:
+      //  - o proprio usuario pode editar o perfil, MAS sem mudar o role;
+      //  - admins podem alterar qualquer usuario (inclusive o role).
+      allow update: if isSignedIn() && (
+        (request.auth.uid == uid && request.resource.data.role == resource.data.role)
+        || isAdmin()
+      );
+
+      // Excluir: somente admins.
+      allow delete: if isAdmin();
+    }
+
+    // Bloqueia qualquer outra colecao por padrao.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

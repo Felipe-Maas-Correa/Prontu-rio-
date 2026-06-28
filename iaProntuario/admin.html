@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClinicAI — Administração</title>
+  <style>
+    :root {
+      --bg: #0c1117; --card: #161c26; --border: #232c3a;
+      --text: #e6edf3; --text-muted: #8b97a7;
+      --primary: #2f81f7; --danger: #f85149; --warn: #f0a020; --ok: #3fb950;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; padding: 28px; }
+    .top { display: flex; align-items: center; justify-content: space-between; max-width: 900px; margin: 0 auto 22px; }
+    .top h1 { font-size: 20px; }
+    .top a, .top button { font-size: 13px; text-decoration: none; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+    .panel { max-width: 900px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 13px 16px; font-size: 13px; border-bottom: 1px solid var(--border); }
+    th { color: var(--text-muted); font-weight: 600; background: #11161f; }
+    tr:last-child td { border-bottom: none; }
+    .pill { display: inline-block; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+    .pill.admin { background: rgba(240,160,32,.15); color: var(--warn); }
+    .pill.user { background: rgba(63,185,80,.15); color: var(--ok); }
+    .act { background: var(--primary); color: #fff; border: none; border-radius: 7px; padding: 6px 11px; font-size: 12px; cursor: pointer; }
+    .act.demote { background: #21262d; border: 1px solid var(--border); color: var(--text); }
+    .act:disabled { opacity: .5; cursor: not-allowed; }
+    .empty, .loading { padding: 30px; text-align: center; color: var(--text-muted); font-size: 13px; }
+    .msg { max-width: 900px; margin: 14px auto 0; font-size: 13px; min-height: 18px; }
+    .msg.error { color: var(--danger); }
+    .msg.ok { color: var(--ok); }
+    .you { color: var(--text-muted); font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>Administração de usuários</h1>
+    <div>
+      <a href="index.html">← Voltar ao app</a>
+      <button id="logoutBtn" type="button">Sair</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <table>
+      <thead>
+        <tr><th>Nome</th><th>Email</th><th>Papel</th><th style="text-align:right">Ação</th></tr>
+      </thead>
+      <tbody id="usersBody">
+        <tr><td colspan="4" class="loading">Carregando...</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="msg" id="msg"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
