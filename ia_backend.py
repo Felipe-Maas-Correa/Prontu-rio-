@@ -78,6 +78,10 @@ GPU_LAYERS = 35
 NUM_CTX = 4096
 # Tamanho do batch de prompt (potencias de 2; 512 e seguro com 6GB VRAM)
 NUM_BATCH = 512
+# Mantem o modelo carregado na VRAM entre as requisicoes. Sem isso, o Ollama
+# descarrega o modelo apos ~5 min ocioso e recarregar custa ~7s a cada uso.
+# -1 (inteiro) = nunca descarrega; tambem aceita duracao como "24h" ou "30m".
+KEEP_ALIVE = -1
 
 MANCHESTER_REFERENCE = """\
 Classificacao de Manchester:
@@ -360,6 +364,13 @@ def build_prontuario_messages(
         if forced_urgency
         else "Classifique pela Manchester: VERMELHO, LARANJA, AMARELO, VERDE ou AZUL."
     )
+    name_rule = (
+        f'O nome do paciente e "{clean_text(patient_name)}". Use exatamente este nome no campo "paciente".'
+        if clean_text(patient_name)
+        else 'O nome do paciente NAO foi preenchido no campo. Extraia o nome da CONVERSA DE TRIAGEM '
+             'quando estiver claramente mencionado (ex.: "Fulano de Tal, 30 anos") e use no campo '
+             '"paciente". Se nenhum nome aparecer na conversa, use "Nao identificado".'
+    )
 
     system_prompt = (
         "Voce e um assistente de apoio a prontuario clinico estruturado.\n"
@@ -369,8 +380,8 @@ def build_prontuario_messages(
         f"{MANCHESTER_REFERENCE}"
     )
     user_prompt = f"""\
-PACIENTE: {clean_text(patient_name) or "Nao identificado"}
 DATA: {now}
+{name_rule}
 {urgency_rule}
 
 CONVERSA DE TRIAGEM:
@@ -381,7 +392,7 @@ CASOS CLINICOS SIMILARES RECUPERADOS POR RAG:
 
 Gere exatamente este JSON:
 {{
-  "paciente": "{clean_text(patient_name) or "Paciente"}",
+  "paciente": "{clean_text(patient_name) or "<nome do paciente da conversa ou Nao identificado>"}",
   "dataHora": "{now}",
   "urgencia": "VERMELHO|LARANJA|AMARELO|VERDE|AZUL",
   "urgenciaMotivo": "justificativa em 1 frase",
@@ -403,11 +414,14 @@ Gere exatamente este JSON:
     ]
 
 
-def call_ollama(messages: list[dict[str, str]], temperature: float, max_tokens: int) -> str:
-    payload = {
+def build_ollama_payload(
+    messages: list[dict[str, str]], temperature: float, max_tokens: int, stream: bool
+) -> dict[str, Any]:
+    return {
         "model": OLLAMA_MODEL,
         "messages": messages,
-        "stream": False,
+        "stream": stream,
+        "keep_alive": KEEP_ALIVE,
         "options": {
             "temperature": temperature,
             "num_predict": max_tokens,
@@ -420,6 +434,9 @@ def call_ollama(messages: list[dict[str, str]], temperature: float, max_tokens: 
             "low_vram": False,          # False = prioriza velocidade sobre economia de VRAM
         },
     }
+
+
+def open_ollama_request(payload: dict[str, Any]) -> Any:
     data = json.dumps(payload).encode("utf-8")
     request = urllib.request.Request(
         OLLAMA_URL,
@@ -427,8 +444,13 @@ def call_ollama(messages: list[dict[str, str]], temperature: float, max_tokens: 
         headers={"Content-Type": "application/json"},
         method="POST",
     )
+    return urllib.request.urlopen(request, timeout=420)
+
+
+def call_ollama(messages: list[dict[str, str]], temperature: float, max_tokens: int) -> str:
+    payload = build_ollama_payload(messages, temperature, max_tokens, stream=False)
     try:
-        with urllib.request.urlopen(request, timeout=420) as response:
+        with open_ollama_request(payload) as response:
             body = json.loads(response.read().decode("utf-8"))
     except urllib.error.URLError as exc:
         raise RuntimeError(
@@ -440,6 +462,50 @@ def call_ollama(messages: list[dict[str, str]], temperature: float, max_tokens: 
     if not content:
         raise RuntimeError("O Ollama respondeu sem conteudo.")
     return content.strip()
+
+
+def stream_ollama_to_handler(
+    handler: SimpleHTTPRequestHandler,
+    messages: list[dict[str, str]],
+    temperature: float,
+    max_tokens: int,
+) -> None:
+    """Faz streaming da resposta do Ollama direto para o cliente como texto
+    puro (cada token e enviado assim que e gerado). Se o Ollama estiver
+    inacessivel, responde 500 em JSON antes de iniciar o stream."""
+    payload = build_ollama_payload(messages, temperature, max_tokens, stream=True)
+    try:
+        response = open_ollama_request(payload)
+    except urllib.error.URLError:
+        json_response(handler, 503, {
+            "error": "Nao foi possivel conectar ao Ollama. Confirme se ele esta aberto "
+                     "e se o modelo foi baixado com `ollama pull mistral`."
+        })
+        return
+
+    handler.send_response(200)
+    handler.send_header("Content-Type", "text/plain; charset=utf-8")
+    handler.send_header("Cache-Control", "no-cache")
+    handler.send_header("X-Accel-Buffering", "no")
+    handler.end_headers()
+
+    try:
+        for raw_line in response:
+            line = raw_line.decode("utf-8").strip()
+            if not line:
+                continue
+            chunk = json.loads(line)
+            delta = chunk.get("message", {}).get("content", "")
+            if delta:
+                handler.wfile.write(delta.encode("utf-8"))
+                handler.wfile.flush()
+            if chunk.get("done"):
+                break
+    except Exception:
+        # Conexao caiu / cliente desconectou: encerra com o que ja foi enviado.
+        pass
+    finally:
+        response.close()
 
 
 def parse_json_response(raw: str) -> dict[str, Any]:
@@ -474,6 +540,9 @@ class TriageHandler(SimpleHTTPRequestHandler):
 
     def end_headers(self) -> None:
         self._send_cors_headers()
+        # Evita que o navegador sirva versoes antigas dos arquivos (HTML/JS/CSS)
+        # do cache sem revalidar. Em uso local o custo de revalidar e minimo.
+        self.send_header("Cache-Control", "no-cache")
         super().end_headers()
 
     def do_OPTIONS(self) -> None:
@@ -509,8 +578,9 @@ class TriageHandler(SimpleHTTPRequestHandler):
 
             if self.path == "/api/triage-message":
                 messages = build_triage_messages(payload.get("history", []))
-                reply = call_ollama(messages, temperature=0.25, max_tokens=700)
-                json_response(self, 200, {"reply": reply})
+                # Streaming: envia a resposta token a token (resposta final
+                # identica, mas o usuario ve o texto sendo escrito na hora).
+                stream_ollama_to_handler(self, messages, temperature=0.25, max_tokens=700)
                 return
 
             if self.path == "/api/generate-prontuario":
