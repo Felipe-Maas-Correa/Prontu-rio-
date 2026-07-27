@@ -27,11 +27,13 @@ service cloud.firestore {
       // Ler: o proprio usuario ou um admin.
       allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
 
-      // Criar: somente o proprio documento, e SEMPRE com papel 'user'.
-      // Impede que alguem se cadastre ja como admin.
-      allow create: if isSignedIn()
-        && request.auth.uid == uid
-        && request.resource.data.role == 'user';
+      // Criar:
+      //  - admin pode criar qualquer usuario, com qualquer papel;
+      //  - (fallback) o proprio usuario so pode criar o seu doc com papel 'user'.
+      allow create: if isSignedIn() && (
+        isAdmin()
+        || (request.auth.uid == uid && request.resource.data.role == 'user')
+      );
 
       // Atualizar:
       //  - o proprio usuario pode editar o perfil, MAS sem mudar o role;
@@ -43,6 +45,12 @@ service cloud.firestore {
 
       // Excluir: somente admins.
       allow delete: if isAdmin();
+
+      // Atendimentos (chats) de cada usuario: somente o proprio dono
+      // pode ler/criar/editar/excluir os seus.
+      match /sessions/{sessionId} {
+        allow read, write: if isSignedIn() && request.auth.uid == uid;
+      }
     }
 
     // Bloqueia qualquer outra colecao por padrao.

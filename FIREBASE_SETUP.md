@@ -13,6 +13,7 @@ usando **Firebase Authentication** + **Cloud Firestore**. As chaves ficam no `.e
 | `iaProntuario/firebase-init.js` | Inicializa o Firebase buscando a config em `/api/firebase-config` |
 | `iaProntuario/login.html` + `login.js` | Tela de login e cadastro |
 | `iaProntuario/auth-guard.js` | Protege o `index.html` e mostra usuário/logout |
+| `iaProntuario/sessions-store.js` | Salva/carrega os atendimentos (chats) de cada conta no Firestore |
 | `iaProntuario/admin.html` + `admin.js` | Painel para gerenciar papéis dos usuários |
 | `firestore.rules` | Regras de segurança (impede usuário virar admin sozinho) |
 | `ia_backend.py` | Lê o `.env` e expõe `/api/firebase-config` |
@@ -59,35 +60,49 @@ FIREBASE_APP_ID=1:123...:web:abc...             (appId)
 2. Apague o conteúdo e cole **todo** o arquivo [`firestore.rules`](firestore.rules).
 3. **Publicar**.
 
+> ⚠️ Se você já tinha publicado uma versão anterior, **republique**: as regras agora
+> incluem a subcoleção `users/{uid}/sessions`, necessária para salvar os atendimentos.
+> Sem isso, os chats não são gravados (erro de permissão).
+
 ## Passo 6 — Subir e testar
 
 ```powershell
 python ia_backend.py
 ```
 
-Acesse **http://127.0.0.1:8000/login.html**:
-
-- **Criar conta** → você entra automaticamente como **usuário comum**.
-- Ao acessar o app (`index.html`), aparece um crachá no canto superior direito com seu
-  nome e o botão **Sair**. Sem login, o app redireciona para a tela de acesso.
+Acesse **http://127.0.0.1:8000/login.html**. A tela tem **apenas login** — não há
+auto-cadastro. As contas são criadas por um administrador (veja abaixo).
 
 ## Passo 7 — Definir o primeiro administrador
 
-Como ninguém é admin no início, promova sua conta manualmente:
+Como ninguém é admin no início, é preciso criar a primeira conta e promovê-la manualmente
+(uma única vez):
 
-1. **Firestore Database → Data** → coleção **`users`**.
-2. Abra o documento com o seu `uid` (o email aparece no campo `email`).
-3. Edite o campo **`role`**: troque `user` por **`admin`** → salvar.
-4. Recarregue o app: agora aparece o link **Painel admin**, onde você pode
-   promover/rebaixar os demais usuários pela interface.
+1. **Authentication → Users → Add user**: crie um usuário com seu email e uma senha.
+2. **Firestore Database → Data**: crie a coleção **`users`** e, dentro dela, um documento
+   com o **ID igual ao UID** desse usuário (o UID aparece na aba Authentication). Campos:
+   - `email` (string) = seu email
+   - `displayName` (string) = seu nome
+   - `role` (string) = **`admin`**
+3. Faça login no app: agora aparece o ícone do **Painel admin** no card lateral.
+
+A partir daí, **todos os outros usuários são criados pelo próprio painel admin** — não
+precisa mais mexer no console.
+
+## Passo 8 — Criar usuários pelo painel admin
+
+No **Painel admin** (ícone ao lado do seu nome no card lateral), use o formulário
+**"Criar novo usuário"**: informe nome, email, senha inicial e escolha o **Papel**
+(**Atendente** ou **Administrador**). O usuário já pode entrar com esse email/senha.
+A única diferença do Administrador é poder acessar este painel e criar/gerenciar usuários.
 
 ---
 
 ## Como funciona a segurança dos papéis
 
-- Todo cadastro cria `users/{uid}` com `role: 'user'` — as regras **proíbem** criar já como admin.
+- **Não há auto-cadastro**: somente administradores criam contas (validado nas regras).
 - Um usuário comum pode editar o próprio perfil, **mas não o próprio `role`**.
-- Apenas **admins** podem alterar o papel de qualquer usuário (validado nas regras, não só na tela).
+- Apenas **admins** podem criar usuários e alterar papéis (validado nas regras, não só na tela).
 - O endpoint `/api/firebase-config` só devolve a config pública do Web SDK (não há segredo ali).
 
 ## Observação

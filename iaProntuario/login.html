@@ -4,111 +4,100 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ClinicAI — Acesso</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <style>
     :root {
-      --bg: #0c1117;
-      --card: #161c26;
-      --border: #232c3a;
-      --text: #e6edf3;
-      --text-muted: #8b97a7;
-      --primary: #2f81f7;
-      --primary-hover: #4c93f9;
-      --danger: #f85149;
-      --ok: #3fb950;
+      --navy: #002157;
+      --navy-deep: #001a45;
+      --green: #00c283;
+      --green-hover: #00d693;
+      --white: #ffffff;
+      --text: #002157;
+      --text-muted: #5b6b85;
+      --field: #f3f6fb;
+      --border: #e2e8f2;
+      --danger: #d64545;
+      --ok: #009e6a;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Segoe UI', system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       padding: 20px;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 500px at 15% -10%, rgba(0,194,131,.22), transparent 60%),
+        radial-gradient(900px 600px at 110% 110%, rgba(0,194,131,.12), transparent 55%),
+        linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
     }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      width: 100%;
-      max-width: 380px;
-      padding: 32px 28px;
-      box-shadow: 0 12px 40px rgba(0,0,0,.4);
+      background: var(--white);
+      border-radius: 18px;
+      width: 100%; max-width: 392px;
+      padding: 34px 30px 30px;
+      box-shadow: 0 24px 60px rgba(0,12,40,.45);
     }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      margin-bottom: 6px;
+    .logo-wrap { display: flex; justify-content: center; margin-bottom: 14px; }
+    .logo-wrap img { width: 92px; height: 92px; border-radius: 20px; }
+    .subtitle { text-align: center; color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
+
+    .tabs {
+      display: flex; gap: 4px; margin-bottom: 22px;
+      background: var(--field); padding: 4px; border-radius: 11px;
     }
-    .brand-icon {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, #2f81f7, #1f6feb);
-      display: flex; align-items: center; justify-content: center;
-    }
-    .brand-icon svg { width: 22px; height: 22px; color: #fff; }
-    .brand h1 { font-size: 18px; font-weight: 700; }
-    .subtitle { color: var(--text-muted); font-size: 13px; margin-bottom: 24px; }
-    .tabs { display: flex; gap: 6px; margin-bottom: 20px; background: var(--bg); padding: 4px; border-radius: 10px; }
     .tab {
-      flex: 1; padding: 9px; border: none; border-radius: 8px;
+      flex: 1; padding: 10px; border: none; border-radius: 8px;
       background: transparent; color: var(--text-muted);
-      font-size: 13px; font-weight: 600; cursor: pointer;
+      font-size: 13px; font-weight: 700; cursor: pointer; transition: .15s;
     }
-    .tab.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.3); }
-    label { display: block; font-size: 12px; color: var(--text-muted); margin: 14px 0 6px; }
+    .tab.active { background: var(--navy); color: #fff; box-shadow: 0 3px 10px rgba(0,33,87,.25); }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin: 14px 0 6px; }
     input {
-      width: 100%; padding: 11px 12px;
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 9px; color: var(--text); font-size: 14px;
+      width: 100%; padding: 12px 13px;
+      background: var(--field); border: 1.5px solid var(--border);
+      border-radius: 10px; color: var(--text); font-size: 14px; transition: .15s;
     }
-    input:focus { outline: none; border-color: var(--primary); }
+    input::placeholder { color: #9aa7bd; }
+    input:focus { outline: none; border-color: var(--green); background: #fff; box-shadow: 0 0 0 3px rgba(0,194,131,.15); }
+
     .btn {
-      width: 100%; margin-top: 22px; padding: 12px;
-      background: var(--primary); color: #fff; border: none;
-      border-radius: 9px; font-size: 14px; font-weight: 600; cursor: pointer;
+      width: 100%; margin-top: 24px; padding: 13px;
+      background: var(--green); color: #fff; border: none;
+      border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+      letter-spacing: .2px; transition: .15s;
     }
-    .btn:hover { background: var(--primary-hover); }
+    .btn:hover { background: var(--green-hover); }
     .btn:disabled { opacity: .6; cursor: not-allowed; }
-    .msg { margin-top: 16px; font-size: 13px; min-height: 18px; text-align: center; }
+
+    .msg { margin-top: 16px; font-size: 13px; min-height: 18px; text-align: center; font-weight: 600; }
     .msg.error { color: var(--danger); }
     .msg.ok { color: var(--ok); }
-    .hint { margin-top: 18px; font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.5; }
+    .hint {
+      margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border);
+      font-size: 11px; color: var(--text-muted); text-align: center; line-height: 1.6;
+    }
+    .hint strong { color: var(--navy); }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="brand">
-      <div class="brand-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
-        </svg>
-      </div>
-      <h1>ClinicAI</h1>
-    </div>
+    <div class="logo-wrap"><img src="logo.png" alt="ClinicAI" /></div>
     <p class="subtitle">Triagem inteligente — acesse sua conta</p>
 
-    <div class="tabs">
-      <button class="tab active" id="tabLogin" type="button">Entrar</button>
-      <button class="tab" id="tabSignup" type="button">Criar conta</button>
-    </div>
-
     <form id="authForm" autocomplete="on">
-      <div id="nameField" style="display:none">
-        <label for="displayName">Nome completo</label>
-        <input type="text" id="displayName" placeholder="Seu nome" />
-      </div>
-
       <label for="email">Email</label>
       <input type="email" id="email" placeholder="voce@exemplo.com" required />
 
       <label for="password">Senha</label>
-      <input type="password" id="password" placeholder="Mínimo 6 caracteres" minlength="6" required />
+      <input type="password" id="password" placeholder="Sua senha" required />
 
       <button class="btn" id="submitBtn" type="submit">Entrar</button>
     </form>
 
     <div class="msg" id="msg"></div>
-    <p class="hint">O acesso é restrito à equipe autorizada.<br>Novas contas entram como <strong>usuário comum</strong>.</p>
+    <p class="hint">O acesso é restrito à equipe autorizada.<br>O cadastro de novos usuários é feito por um <strong>administrador</strong>.</p>
   </div>
 
   <script type="module" src="login.js"></script>
