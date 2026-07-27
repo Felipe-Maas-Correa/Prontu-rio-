@@ -28,6 +28,33 @@ const app = (() => {
   /* ─── Init ─── */
   function init() {
     newSession(false);
+    // Os atendimentos podem ja ter sido carregados pelo sessions-store.js.
+    if (window.__savedSessions) {
+      hydrate(window.__savedSessions);
+      window.__savedSessions = null;
+    }
+  }
+
+  /* ─── Persistencia por conta (Firestore via sessions-store.js) ─── */
+  function _persist(session) {
+    if (session && window.SessionStore) window.SessionStore.save(session);
+  }
+
+  // Nomes genericos que NAO devem sobrescrever um nome ja identificado.
+  function _isPlaceholderName(name) {
+    if (!name) return true;
+    return /^(paciente|n[aã]o identificado|n\/?i|n\/?d|sem nome)$/i.test(String(name).trim());
+  }
+
+  // Adiciona os atendimentos salvos da conta na barra lateral, mantendo o
+  // atendimento novo (vazio) ativo. Ao recarregar, a tela inicial e sempre a
+  // de "Novo atendimento"; as conversas salvas ficam listadas para abrir.
+  function hydrate(saved) {
+    if (!saved || !saved.length) return;
+    const current = sessions.find(s => s.id === currentId);
+    sessions = current ? [current, ...saved] : [...saved];
+    _renderSidebar();
+    if (!current) newSession(false);
   }
 
   /* ─── API Key (stubs — chave já embutida no gemini.js) ─── */
@@ -197,17 +224,24 @@ const app = (() => {
     const typingId = _appendTyping();
 
     try {
-      const reply = await GeminiService.sendTriageMessage(chatHistory);
-      _removeTyping(typingId);
+      let bubble = null;
+      const reply = await GeminiService.sendTriageMessage(chatHistory, (partial) => {
+        // Primeiro pedaco: remove o "digitando..." e cria a bolha da IA.
+        if (!bubble) { _removeTyping(typingId); bubble = _appendAiBubble(); }
+        bubble.innerHTML = _formatText(partial);
+        _scrollToBottom();
+      });
+      // Caso nao tenha vindo nenhum pedaco (resposta vazia), garante a bolha.
+      if (!bubble) { _removeTyping(typingId); _appendBubble('ai', reply); }
       chatHistory.push({ role: 'ai', text: reply });
       if (session) session.history = [...chatHistory];
-      _appendBubble('ai', reply);
     } catch (err) {
       _removeTyping(typingId);
       _appendBubble('ai', `⚠️ Erro: ${err.message}`);
     } finally {
       isLoading = false;
       _setInputState(true);
+      _persist(session);
     }
   }
 
@@ -224,20 +258,40 @@ const app = (() => {
            </svg>
          </div>`;
 
-    // Formata texto com quebras de linha e markdown básico
-    const formatted = text
-      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\n/g, '<br>');
-
     row.innerHTML = `
       ${avatarHtml}
       <div class="msg-body">
-        <div class="msg-bubble">${formatted}</div>
+        <div class="msg-bubble">${_formatText(text)}</div>
       </div>`;
 
     list.appendChild(row);
     if (scroll) _scrollToBottom();
+  }
+
+  // Formata texto: escapa HTML, aplica **negrito** e quebras de linha.
+  function _formatText(text) {
+    return String(text ?? '')
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+  }
+
+  // Cria uma bolha de IA vazia e retorna o elemento .msg-bubble, para ser
+  // preenchido em tempo real durante o streaming.
+  function _appendAiBubble() {
+    const list = $('messagesList');
+    const row  = document.createElement('div');
+    row.className = 'msg-row ai';
+    row.innerHTML = `
+      <div class="msg-avatar ai-av">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+        </svg>
+      </div>
+      <div class="msg-body"><div class="msg-bubble"></div></div>`;
+    list.appendChild(row);
+    _scrollToBottom();
+    return row.querySelector('.msg-bubble');
   }
 
   function _appendTyping() {
@@ -301,9 +355,18 @@ const app = (() => {
       if (session) {
         session.prontuario = data;
         session.urgency    = data.urgencia || '';
-        if (patientName) session.name = patientName;
-        else if (data.paciente) session.name = data.paciente;
+        if (patientName) {
+          session.name = patientName;
+        } else if (!_isPlaceholderName(data.paciente)) {
+          // A IA extraiu um nome real da conversa: usa na sessao, no topo
+          // e no campo de nome (sem sobrescrever por "Nao identificado").
+          session.name = data.paciente;
+          session.patientName = data.paciente;
+          $('patientName').value = data.paciente;
+          $('topbarTitle').textContent = data.paciente;
+        }
       }
+      _persist(session);
 
       _renderProntuarioContent(data);
       $('btnOpenProntuario').style.display = '';
@@ -456,6 +519,7 @@ const app = (() => {
   /* ─── Expose ─── */
   return {
     init,
+    hydrate,
     saveApiKey,
     reopenApiModal,
     newSession,
@@ -473,5 +537,8 @@ const app = (() => {
   };
 
 })();
+
+// Disponibiliza para os modulos (sessions-store.js) e handlers inline.
+window.app = app;
 
 document.addEventListener('DOMContentLoaded', () => app.init());

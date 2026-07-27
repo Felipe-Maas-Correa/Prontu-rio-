@@ -21,9 +21,31 @@ const GeminiService = (() => {
     return data;
   }
 
-  async function sendTriageMessage(history) {
-    const data = await _post('/triage-message', { history });
-    return data.reply;
+  async function sendTriageMessage(history, onDelta) {
+    const response = await fetch(`${API_BASE}/triage-message`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ history }),
+    });
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.error || `Erro HTTP ${response.status}`);
+    }
+
+    // Resposta em streaming (texto puro): le os pedacos conforme chegam.
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let full = '';
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      full += decoder.decode(value, { stream: true });
+      if (onDelta) onDelta(full);
+    }
+    full += decoder.decode();
+    if (onDelta) onDelta(full);
+    return full.trim();
   }
 
   async function generateProntuario(patientName, history, forcedUrgency = '') {
